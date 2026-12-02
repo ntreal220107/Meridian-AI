@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Meridian AI — VSTEP &amp; IELTS Academic Intensive Studio</title>
-  <link rel="icon" type="image/png" href="./Meridian.png" />
-  <link rel="apple-touch-icon" href="./Meridian.png" />
+  <link rel="icon" type="image/png" href="./logo_v2.png" />
+  <link rel="apple-touch-icon" href="./logo_v2.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -16,14 +16,17 @@
       theme: {
         extend: {
           colors: {
-            bgBase: '#0D1321',
-            card: '#141C2E',
-            elevated: '#182134',
-            subtle: '#243048',
-            cyanAccent: '#92A8D1',
-            indigoAccent: '#5B76AB',
-            serenity: '#92A8D1',
-            sandDollar: '#DECDBE'
+            bgBase: '#EFE9E4',
+            card: '#F8F5F3',
+            elevated: '#E2D3CA',
+            subtle: '#CBB0A6',
+            clay: '#A86E63',
+            clayHover: '#945D53',
+            taupe: '#8A7D6B',
+            blush: '#CBB0A6',
+            mist: '#E2D3CA',
+            alabaster: '#F8F5F3',
+            canvas: '#EFE9E4'
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -37,22 +40,54 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --serenity: #92A8D1;
-      --serenity-deep: #5B76AB;
-      --serenity-light: #C6D4EC;
-      --sand: #DECDBE;
-      --sand-deep: #B8A08D;
-      --sand-light: #F6F0E9;
-      --grad-brand: linear-gradient(135deg, #92A8D1 0%, #DECDBE 100%);
-      --grad-brand-deep: linear-gradient(135deg, #5B76AB 0%, #92A8D1 55%, #CBB3A0 100%);
-      --text-primary: #F7F3EE;
-      --text-secondary: #B8C5DE;
-      --bg-base: #0D1321;
-      --bg-card: rgba(24, 33, 52, 0.92);
-      --bg-elevated: rgba(20, 28, 46, 0.88);
-      --border-subtle: rgba(222, 205, 190, 0.20);
-      --accent-cyan: #92A8D1;
-      --accent-indigo: #5B76AB;
+      --bg-canvas: #EFE9E4;
+      --surface-card: #F8F5F3;
+      --surface-glass: rgba(248, 245, 243, 0.82);
+      --clay: #A86E63;
+      --clay-hover: #945D53;
+      --taupe: #8A7D6B;
+      --blush: #CBB0A6;
+      --mist: #E2D3CA;
+      --text-primary: #2D2522;
+      --text-secondary: #8A7D6B;
+      --shadow-soft: 0 10px 28px rgba(74, 58, 49, 0.08), 0 2px 6px rgba(74, 58, 49, 0.04);
+
+      /* WCAG AA Contrast & Surface Tokens (Light Mode Default) */
+      --text-muted-aa: #5E534A;
+      --clay-ink-aa: #8E564C;
+      --clay-cta-bg: linear-gradient(135deg, #945D53 0%, #A86E63 100%);
+      --clay-cta-fg: #F8F5F3;
+      --border-card: rgba(203, 176, 166, 0.35);
+      --border-subtle: rgba(203, 176, 166, 0.42);
+      --surface-subcard: rgba(239, 233, 228, 0.65);
+      --surface-input: #FFFFFF;
+      --backdrop-scrim: rgba(45, 37, 34, 0.42);
+    }
+
+    html.dark-mode,
+    body.dark-mode {
+      --bg-canvas: #191514;
+      --surface-card: #241E1C;
+      --surface-glass: rgba(36, 30, 28, 0.86);
+      --clay: #C2867A;
+      --clay-hover: #D1978B;
+      --taupe: #A6998C;
+      --blush: #8F766D;
+      --mist: #352D2A;
+      --text-primary: #F8F5F3;
+      --text-secondary: #CBB0A6;
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+
+      /* WCAG AA Contrast & Surface Tokens (Warm Espresso Dark Mode) */
+      --text-muted-aa: #CBB0A6;
+      --clay-ink-aa: #E2A89D;
+      --clay-cta-bg: linear-gradient(135deg, #C2867A 0%, #D1978B 100%);
+      --clay-cta-fg: #191514;
+      --border-card: rgba(203, 176, 166, 0.20);
+      --border-subtle: rgba(203, 176, 166, 0.22);
+      --surface-subcard: rgba(53, 45, 42, 0.68);
+      --surface-input: #1E1917;
+      --backdrop-scrim: rgba(15, 11, 10, 0.72);
     }
 
     * {
@@ -61,13 +96,20 @@
     }
 
     html, body {
-      background-color: #0D1321;
-      background-image: linear-gradient(145deg, #0D1321 0%, #141C2E 55%, #1A1924 100%);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(circle at 18% 12%, #F5F0EC 0%, #EFE9E4 52%, #EAE1DA 100%);
       background-attachment: fixed;
       color: var(--text-primary);
       font-family: 'Inter', system-ui, sans-serif;
       scroll-behavior: smooth;
       overflow-x: hidden;
+    }
+
+    html.dark-mode,
+    body.dark-mode {
+      background-color: #191514 !important;
+      background-image: radial-gradient(circle at 18% 12%, #241E1C 0%, #191514 58%, #13100F 100%) !important;
+      color: #F8F5F3 !important;
     }
 
     /* Full Unicode IPA Typography */
@@ -88,166 +130,477 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #0D1321;
+      background: var(--bg-canvas);
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(146, 168, 209, 0.30);
+      background: var(--blush);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(222, 205, 190, 0.45);
+      background: var(--clay);
     }
 
-    /* Serenity & Sand Dollar Frosted Glass Surfaces (Hero, Header, Modals, Flashcards, Exam) */
+    /* Clay Kit Frosted Header, Modals & Dropdowns */
     .glass-header {
-      background: linear-gradient(135deg, rgba(16, 23, 39, 0.84), rgba(24, 28, 44, 0.82));
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(222, 205, 190, 0.20);
-      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(6, 10, 20, 0.34);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-card);
+      box-shadow: 0 6px 20px rgba(74, 58, 49, 0.06);
     }
 
     .card-surface,
     .exam-glass {
-      background: linear-gradient(135deg, rgba(146, 168, 209, 0.12), rgba(222, 205, 190, 0.06)), rgba(17, 24, 39, 0.62);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(222, 205, 190, 0.20);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 12px 32px rgba(6, 10, 20, 0.34);
+      background: var(--surface-card);
+      border-radius: 20px !important;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
 
     .modal-glass {
-      background: linear-gradient(135deg, rgba(146, 168, 209, 0.14), rgba(222, 205, 190, 0.07)), rgba(15, 22, 36, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(222, 205, 190, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 56px rgba(6, 10, 20, 0.58);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+      box-shadow: 0 24px 56px rgba(45, 37, 34, 0.20);
+    }
+    body.dark-mode .modal-glass {
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56);
     }
 
     .card-elevated,
     .glass-subcard {
-      background: linear-gradient(145deg, rgba(24, 33, 52, 0.78), rgba(18, 24, 39, 0.86));
-      border: 1px solid rgba(146, 168, 209, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(6, 10, 20, 0.24);
+      background: var(--surface-subcard);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 10px rgba(74, 58, 49, 0.04);
     }
 
-    /* High-Density Grid Cards (24-card Vocab Vault & Community Grid): GPU-friendly simulated glass, NO backdrop-filter */
+    /* High-Density Grid Cards (24-card Vocab Vault & Community Grid): Smooth scroll, NO backdrop-filter */
     .vocab-grid-card,
     .vocab-card-glow {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      background: linear-gradient(150deg, rgba(24, 33, 52, 0.92), rgba(18, 24, 39, 0.95));
-      border: 1px solid rgba(146, 168, 209, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(6, 10, 20, 0.28);
+      background: var(--surface-card) !important;
+      border-radius: 20px !important;
+      border: 1px solid var(--border-card) !important;
+      box-shadow: var(--shadow-soft) !important;
       content-visibility: auto;
       contain-intrinsic-size: 0 220px;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .vocab-grid-card:hover,
     .vocab-card-glow:hover {
-      background: linear-gradient(150deg, rgba(29, 40, 62, 0.96), rgba(21, 29, 46, 0.98));
-      border-color: #DECDBE;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 10px 24px rgba(6, 10, 20, 0.44), 0 0 14px rgba(222, 205, 190, 0.18);
+      border-color: var(--clay) !important;
+      box-shadow: 0 14px 30px rgba(168, 110, 99, 0.14), 0 4px 10px rgba(74, 58, 49, 0.06) !important;
       transform: translateY(-2px);
     }
 
     .flashcard-face-glass {
-      background: linear-gradient(145deg, rgba(146, 168, 209, 0.14), rgba(222, 205, 190, 0.07)), rgba(17, 24, 39, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(222, 205, 190, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 18px 38px -12px rgba(0, 0, 0, 0.56);
+      background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
     }
 
     .flashcard-face-glass-back {
-      background: linear-gradient(145deg, rgba(91, 118, 171, 0.20), rgba(222, 205, 190, 0.10)), rgba(17, 24, 39, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(146, 168, 209, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 38px -12px rgba(0, 0, 0, 0.58);
+      background: var(--surface-card);
+      border: 1px solid rgba(168, 110, 99, 0.42);
+      box-shadow: var(--shadow-soft);
     }
 
-    /* Brand Primary CTA & Active Pills */
+    /* Pill Buttons: Primary Clay CTA & Secondary Outlined Taupe */
     .btn-brand,
     .btn-primary-glow {
       position: relative;
-      background: var(--grad-brand) !important;
-      color: #0F172A !important;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 6px 20px rgba(146, 168, 209, 0.28);
-      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+      border-radius: 9999px !important;
+      background: var(--clay-cta-bg) !important;
+      color: var(--clay-cta-fg) !important;
+      font-weight: 600;
+      border: 1px solid rgba(148, 93, 83, 0.30) !important;
+      box-shadow: 0 6px 16px rgba(148, 93, 83, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
     }
     .btn-brand *,
     .btn-primary-glow * {
-      color: #0F172A !important;
+      color: var(--clay-cta-fg) !important;
     }
     .btn-brand:hover,
     .btn-primary-glow:hover {
-      filter: brightness(1.05);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 24px rgba(146, 168, 209, 0.38);
+      background: var(--clay-hover) !important;
+      box-shadow: 0 8px 20px rgba(148, 93, 83, 0.30);
     }
     .btn-brand:active,
     .btn-primary-glow:active {
       transform: scale(0.98);
     }
+    body.dark-mode .btn-brand,
+    body.dark-mode .btn-primary-glow {
+      border-color: rgba(209, 151, 139, 0.35) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
 
     .pill-secondary {
-      background: rgba(146, 168, 209, 0.14);
-      border: 1px solid rgba(146, 168, 209, 0.30);
-      color: #F7F3EE;
+      border-radius: 9999px !important;
+      background: var(--surface-card);
+      border: 1px solid var(--taupe);
+      color: var(--text-muted-aa) !important;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .pill-secondary * {
+      color: inherit;
     }
     .pill-secondary:hover {
-      background: rgba(146, 168, 209, 0.22);
-      border-color: rgba(222, 205, 190, 0.45);
+      background: var(--mist);
+      border-color: var(--clay);
+      color: var(--text-primary) !important;
     }
 
+    /* Pill Search Inputs & Textareas */
+    .search-pill-input {
+      border-radius: 9999px !important;
+      background-color: var(--mist) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid rgba(138, 125, 107, 0.26) !important;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .search-pill-input::placeholder {
+      color: var(--text-muted-aa) !important;
+      opacity: 1;
+    }
+    .search-pill-input:focus {
+      outline: none !important;
+      border-color: var(--clay) !important;
+      box-shadow: 0 0 0 3px rgba(168, 110, 99, 0.22) !important;
+    }
+
+    /* Segmented Tabs & Navigation Track */
+    .seg-track {
+      border-radius: 9999px !important;
+      background: var(--mist) !important;
+      padding: 4px !important;
+      border: 1px solid rgba(203, 176, 166, 0.35) !important;
+    }
+    .seg-btn,
+    .tab-nav-btn {
+      border-radius: 9999px !important;
+      color: #5E534A;
+      border-color: transparent;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    body.dark-mode .seg-btn,
+    body.dark-mode .tab-nav-btn {
+      color: #CBB0A6;
+    }
+    .seg-btn:hover:not(.is-active),
+    .tab-nav-btn:hover:not(.is-active) {
+      color: var(--text-primary) !important;
+      background: rgba(248, 245, 243, 0.45);
+    }
+    body.dark-mode .seg-btn:hover:not(.is-active),
+    body.dark-mode .tab-nav-btn:hover:not(.is-active) {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .seg-btn.is-active,
+    .tab-nav-btn.is-active {
+      background: var(--clay-cta-bg) !important;
+      color: var(--clay-cta-fg) !important;
+      font-weight: 600 !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(74, 58, 49, 0.15) !important;
+    }
+    .seg-btn.is-active *,
+    .tab-nav-btn.is-active * {
+      color: var(--clay-cta-fg) !important;
+    }
+    .tab-nav-btn.is-active #vault-count-pill,
+    .seg-btn.is-active span[id$="-count"],
+    .seg-btn.is-active span[id^="vsource-count"],
+    .seg-btn.is-active span[id^="vlevel-count"] {
+      background: rgba(248, 245, 243, 0.22) !important;
+      border-color: rgba(248, 245, 243, 0.36) !important;
+      color: var(--clay-cta-fg) !important;
+    }
+    body.dark-mode .tab-nav-btn.is-active #vault-count-pill,
+    body.dark-mode .seg-btn.is-active span[id$="-count"],
+    body.dark-mode .seg-btn.is-active span[id^="vsource-count"],
+    body.dark-mode .seg-btn.is-active span[id^="vlevel-count"] {
+      background: rgba(25, 21, 20, 0.18) !important;
+      border-color: rgba(25, 21, 20, 0.28) !important;
+      color: #191514 !important;
+    }
+
+    /* Warm Badges & Transparent Cache Pills */
     .badge-sand {
-      background: rgba(222, 205, 190, 0.16);
-      border: 1px solid rgba(222, 205, 190, 0.35);
-      color: #F6F0E9;
+      border-radius: 9999px;
+      background: var(--mist);
+      border: 1px solid var(--blush);
+      color: #4A3B35;
+    }
+    body.dark-mode .badge-sand {
+      background: #352D2A;
+      border-color: #8F766D;
+      color: #F8F5F3;
     }
 
     .badge-serenity {
-      background: rgba(146, 168, 209, 0.18);
-      border: 1px solid rgba(146, 168, 209, 0.38);
-      color: #C6D4EC;
+      border-radius: 9999px;
+      background: rgba(168, 110, 99, 0.14);
+      border: 1px solid rgba(168, 110, 99, 0.42);
+      color: #73433A;
+    }
+    body.dark-mode .badge-serenity {
+      background: rgba(194, 134, 122, 0.18);
+      border-color: rgba(194, 134, 122, 0.45);
+      color: #F0C9C0;
     }
 
-    .tab-nav-btn.is-active {
-      background: var(--grad-brand) !important;
-      color: #0F172A !important;
-      font-weight: 700;
-      border-color: transparent !important;
-      box-shadow: 0 6px 20px rgba(146, 168, 209, 0.28);
+    .badge-cache-hit {
+      border-radius: 9999px;
+      background: var(--mist);
+      border: 1px solid var(--blush);
+      color: #4A3B35;
     }
-    .tab-nav-btn.is-active * {
-      color: #0F172A !important;
+    body.dark-mode .badge-cache-hit {
+      background: #352D2A;
+      border-color: #8F766D;
+      color: #F8F5F3;
     }
-    .tab-nav-btn.is-active #vault-count-pill {
-      background: rgba(15, 23, 42, 0.14) !important;
-      border-color: rgba(15, 23, 42, 0.22) !important;
-      color: #0F172A !important;
+
+    .badge-cache-ai {
+      border-radius: 9999px;
+      background: rgba(168, 110, 99, 0.15);
+      border: 1px solid rgba(168, 110, 99, 0.44);
+      color: #73433A;
+    }
+    body.dark-mode .badge-cache-ai {
+      background: rgba(194, 134, 122, 0.20);
+      border-color: rgba(194, 134, 122, 0.48);
+      color: #F0C9C0;
+    }
+
+    /* Toggles, Checkboxes & Progress Bars */
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--clay);
+    }
+
+    .clay-progress-track {
+      border-radius: 9999px !important;
+      background: var(--mist) !important;
+      overflow: hidden;
+    }
+    .clay-progress-fill {
+      border-radius: 9999px !important;
+      background: linear-gradient(90deg, var(--clay) 0%, var(--blush) 130%) !important;
+    }
+
+    /* Toast Notifications (Elevated Mist / Alabaster Card) */
+    .clay-toast {
+      background: var(--mist);
+      border: 1px solid rgba(203, 176, 166, 0.72);
+      border-radius: 16px;
+      color: #2D2522;
+      box-shadow: var(--shadow-soft);
+    }
+    body.dark-mode .clay-toast {
+      background: var(--surface-card);
+      border-color: rgba(203, 176, 166, 0.28);
+      color: #F8F5F3;
     }
 
     .glow-focus:focus {
       outline: none;
-      border-color: #92A8D1 !important;
-      box-shadow: 0 0 0 3px rgba(146, 168, 209, 0.22);
+      border-color: var(--clay) !important;
+      box-shadow: 0 0 0 3px rgba(168, 110, 99, 0.22) !important;
     }
 
     button:focus-visible,
     a:focus-visible,
     select:focus-visible,
     [tabindex]:focus-visible {
-      outline: 2px solid #92A8D1;
+      outline: 2px solid var(--clay);
       outline-offset: 2px;
     }
 
-    /* Harmonize Legacy Accent Utilities to Serenity & Sand Dollar in Dark Mode */
-    .text-\[\#38BDF8\] { color: #C6D4EC; }
-    .text-\[\#A5B4FC\] { color: #DECDBE; }
-    .text-slate-300, .text-slate-400 { color: #B8C5DE; }
+    /* Quick Search Instant Dropdown */
+    .quick-search-dropdown {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Harmonize Existing Utility Classes Across Light (Default) & Espresso Dark Mode */
+    body:not(.dark-mode) > div.fixed.inset-0 {
+      opacity: 0.55;
+    }
+    body:not(.dark-mode) [class*="bg-[#0B0F19]"],
+    body:not(.dark-mode) [class*="bg-[#131B2E]"],
+    body:not(.dark-mode) [class*="bg-[#182238]"],
+    body:not(.dark-mode) [class*="bg-slate-950"],
+    body:not(.dark-mode) [class*="bg-slate-900"] {
+      background-color: var(--surface-subcard) !important;
+    }
+    body:not(.dark-mode) [class*="bg-slate-800"] {
+      background-color: var(--mist) !important;
+    }
+    body:not(.dark-mode) [class*="bg-white/"] {
+      background-color: rgba(138, 125, 107, 0.12) !important;
+    }
+    body:not(.dark-mode) #settings-modal,
+    body:not(.dark-mode) #sprint-quiz-modal,
+    body:not(.dark-mode) #spotlight-vocab-modal,
+    body:not(.dark-mode) #add-vocab-modal,
+    body:not(.dark-mode) #add-topic-modal,
+    body:not(.dark-mode) #share-community-modal,
+    body:not(.dark-mode) #vstep-parser-modal,
+    body:not(.dark-mode) #vstep-essay-review-modal,
+    body:not(.dark-mode) #mistake-log-modal {
+      background-color: var(--backdrop-scrim) !important;
+    }
+    body:not(.dark-mode) #spotlight-vocab-body,
+    body:not(.dark-mode) #add-topic-modal > form {
+      background: var(--surface-card) !important;
+      border: 1px solid var(--border-card) !important;
+      box-shadow: 0 24px 56px rgba(45, 37, 34, 0.18) !important;
+    }
+    body:not(.dark-mode) .text-white:not(.btn-brand):not(.btn-primary-glow):not(.is-active):not(.bg-rose-600),
+    body:not(.dark-mode) .text-slate-50,
+    body:not(.dark-mode) .text-slate-100,
+    body:not(.dark-mode) .text-slate-200,
+    body:not(.dark-mode) #spk-topic-title {
+      color: var(--text-primary) !important;
+    }
+    body:not(.dark-mode) .text-slate-300,
+    body:not(.dark-mode) .text-slate-400,
+    body:not(.dark-mode) .text-slate-500 {
+      color: var(--text-muted-aa) !important;
+    }
+    body:not(.dark-mode) .text-\[\#38BDF8\],
+    body:not(.dark-mode) .text-\[\#92A8D1\],
+    body:not(.dark-mode) .text-\[\#C6D4EC\],
+    body:not(.dark-mode) .text-\[\#A5B4FC\],
+    body:not(.dark-mode) .text-indigo-200,
+    body:not(.dark-mode) .text-indigo-300,
+    body:not(.dark-mode) .text-sky-300,
+    body:not(.dark-mode) .text-cyan-300,
+    body:not(.dark-mode) .text-violet-300 {
+      color: var(--clay-ink-aa) !important;
+    }
+    body:not(.dark-mode) .text-\[\#DECDBE\] {
+      color: #73433A !important;
+    }
+    body:not(.dark-mode) .text-emerald-200,
+    body:not(.dark-mode) .text-emerald-300 { color: #047857 !important; }
+    body:not(.dark-mode) .text-amber-200,
+    body:not(.dark-mode) .text-amber-300 { color: #8A5314 !important; }
+    body:not(.dark-mode) .text-rose-200,
+    body:not(.dark-mode) .text-rose-300 { color: #BE123C !important; }
+    body:not(.dark-mode) .text-pink-300 { color: #BE185D !important; }
+    body:not(.dark-mode) .text-orange-300 { color: #9A3412 !important; }
+    body:not(.dark-mode) .text-teal-300 { color: #0F766E !important; }
+    body:not(.dark-mode) .text-fuchsia-300 { color: #86198F !important; }
+    [class*="bg-[#6366F1]/"],
+    [class*="bg-[#38BDF8]/"] {
+      background-color: rgba(168, 110, 99, 0.14) !important;
+    }
+    body.dark-mode [class*="bg-[#6366F1]/"],
+    body.dark-mode [class*="bg-[#38BDF8]/"] {
+      background-color: rgba(194, 134, 122, 0.18) !important;
+    }
+    [class*="border-[#6366F1]"],
+    [class*="border-[#38BDF8]"] {
+      border-color: rgba(168, 110, 99, 0.42) !important;
+    }
+    body.dark-mode [class*="border-[#6366F1]"],
+    body.dark-mode [class*="border-[#38BDF8]"] {
+      border-color: rgba(194, 134, 122, 0.44) !important;
+    }
+    body:not(.dark-mode) .bg-rose-600.text-white,
+    body:not(.dark-mode) .bg-rose-600.text-white * {
+      color: #FFFFFF !important;
+    }
+    body:not(.dark-mode) [class*="border-white/"],
+    body:not(.dark-mode) [class*="border-[#1E293B]"],
+    body:not(.dark-mode) [class*="border-[#26344D]"],
+    body:not(.dark-mode) [class*="border-[#2A3954]"] {
+      border-color: var(--border-subtle) !important;
+    }
+    body:not(.dark-mode) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.search-pill-input),
+    body:not(.dark-mode) textarea,
+    body:not(.dark-mode) select {
+      background-color: var(--surface-input) !important;
+      color: var(--text-primary) !important;
+      border-color: rgba(138, 125, 107, 0.36) !important;
+    }
+    body:not(.dark-mode) input::placeholder,
+    body:not(.dark-mode) textarea::placeholder {
+      color: var(--text-muted-aa) !important;
+    }
+    body:not(.dark-mode) kbd {
+      background-color: var(--surface-card) !important;
+      color: var(--text-primary) !important;
+      border-color: rgba(138, 125, 107, 0.36) !important;
+    }
+
+    /* Warm Espresso Dark Mode Class Mapping */
+    body.dark-mode [class*="bg-[#0B0F19]"],
+    body.dark-mode [class*="bg-slate-950"] {
+      background-color: #191514 !important;
+    }
+    body.dark-mode [class*="bg-[#131B2E]"],
+    body.dark-mode [class*="bg-[#182238]"],
+    body.dark-mode [class*="bg-slate-900"] {
+      background-color: #241E1C !important;
+    }
+    body.dark-mode [class*="bg-slate-800"] {
+      background-color: #352D2A !important;
+    }
+    body.dark-mode .text-white:not(.btn-brand):not(.btn-primary-glow):not(.is-active):not(.bg-rose-600),
+    body.dark-mode .text-slate-50,
+    body.dark-mode .text-slate-100,
+    body.dark-mode .text-slate-200 {
+      color: #F8F5F3 !important;
+    }
+    body.dark-mode .text-slate-300,
+    body.dark-mode .text-slate-400,
+    body.dark-mode .text-slate-500 {
+      color: #CBB0A6 !important;
+    }
+    body.dark-mode .text-\[\#38BDF8\],
+    body.dark-mode .text-\[\#92A8D1\],
+    body.dark-mode .text-\[\#C6D4EC\],
+    body.dark-mode .text-\[\#A5B4FC\] {
+      color: #E2A89D !important;
+    }
+    body.dark-mode .text-\[\#DECDBE\] {
+      color: #DFC4B8 !important;
+    }
+    body.dark-mode [class*="border-white/"],
+    body.dark-mode [class*="border-[#1E293B]"],
+    body.dark-mode [class*="border-[#26344D]"],
+    body.dark-mode [class*="border-[#2A3954]"] {
+      border-color: rgba(203, 176, 166, 0.22) !important;
+    }
+    body.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.search-pill-input),
+    body.dark-mode textarea,
+    body.dark-mode select {
+      background-color: var(--surface-input) !important;
+      color: #F8F5F3 !important;
+      border-color: rgba(203, 176, 166, 0.25) !important;
+    }
+    body.dark-mode input::placeholder,
+    body.dark-mode textarea::placeholder {
+      color: #CBB0A6 !important;
+    }
+    body.dark-mode kbd {
+      background-color: #241E1C !important;
+      color: #F8F5F3 !important;
+      border-color: rgba(203, 176, 166, 0.28) !important;
+    }
 
     /* Mini Soundwave Indicator on Speaker Buttons */
     .speaker-wave {
@@ -345,9 +698,9 @@
     }
 
     @keyframes pulseRing {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 112, 128, 0.55); }
-      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(225, 112, 128, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 112, 128, 0); }
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(168, 110, 99, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(168, 110, 99, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(168, 110, 99, 0); }
     }
     .recording-pulse {
       animation: pulseRing 1.5s infinite;
@@ -378,236 +731,26 @@
       animation: dictationShake 0.36s ease-in-out;
     }
     .dictation-input.is-correct {
-      border-color: #10b981 !important;
-      background-color: rgba(16, 185, 129, 0.12) !important;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22) !important;
-    }
-    .dictation-input.is-wrong {
-      border-color: #f43f5e !important;
-      background-color: rgba(244, 63, 94, 0.10) !important;
-      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22) !important;
-    }
-
-    /* Light Mode Theme Overrides (Airy Sand Dollar & Serenity Frosted Glass) */
-    html.light-mode,
-    body.light-mode {
-      --text-primary: #162033;
-      --text-secondary: #4B5A75;
-      background-color: #F6F0E9 !important;
-      background-image: linear-gradient(135deg, #F6F0E9 0%, #EBF0F8 52%, #EFE5DA 100%) !important;
-      color: #162033 !important;
-    }
-    body.light-mode > div.fixed.inset-0 {
-      opacity: 0.35 !important;
-    }
-    html.light-mode ::-webkit-scrollbar-track {
-      background: #EFE5DA;
-    }
-    html.light-mode ::-webkit-scrollbar-thumb {
-      background: #92A8D1;
-    }
-    html.light-mode ::-webkit-scrollbar-thumb:hover {
-      background: #5B76AB;
-    }
-    body.light-mode .glass-header {
-      background: rgba(255, 252, 248, 0.78) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(146, 168, 209, 0.34) !important;
-      box-shadow: 0 8px 24px rgba(91, 118, 171, 0.10) !important;
-    }
-    body.light-mode .card-surface,
-    body.light-mode .exam-glass {
-      background: rgba(255, 252, 248, 0.72) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(146, 168, 209, 0.34) !important;
-      box-shadow: 0 10px 30px rgba(91, 118, 171, 0.10) !important;
-    }
-    body.light-mode .modal-glass {
-      background: rgba(255, 252, 248, 0.92) !important;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(146, 168, 209, 0.40) !important;
-      box-shadow: 0 24px 56px rgba(91, 118, 171, 0.18) !important;
-    }
-    body.light-mode .card-elevated,
-    body.light-mode .glass-subcard {
-      background: rgba(255, 252, 248, 0.85) !important;
-      border: 1px solid rgba(146, 168, 209, 0.30) !important;
-      box-shadow: 0 4px 14px rgba(91, 118, 171, 0.07) !important;
-    }
-    body.light-mode .vocab-grid-card,
-    body.light-mode .vocab-card-glow {
-      background: linear-gradient(150deg, rgba(255, 252, 248, 0.95), rgba(246, 240, 233, 0.92)) !important;
-      border: 1px solid rgba(146, 168, 209, 0.34) !important;
-      box-shadow: 0 6px 18px rgba(91, 118, 171, 0.08) !important;
-    }
-    body.light-mode .vocab-grid-card:hover,
-    body.light-mode .vocab-card-glow:hover {
-      background: #FFFFFF !important;
-      border-color: #5B76AB !important;
-      box-shadow: 0 12px 26px rgba(91, 118, 171, 0.16) !important;
-    }
-    body.light-mode .flashcard-face-glass {
-      background: rgba(255, 252, 248, 0.86) !important;
-      border: 1px solid rgba(146, 168, 209, 0.38) !important;
-      box-shadow: 0 16px 36px -12px rgba(91, 118, 171, 0.16) !important;
-    }
-    body.light-mode .flashcard-face-glass-back {
-      background: linear-gradient(145deg, rgba(235, 240, 248, 0.92), rgba(246, 240, 233, 0.92)) !important;
-      border: 1px solid rgba(91, 118, 171, 0.42) !important;
-      box-shadow: 0 16px 36px -12px rgba(91, 118, 171, 0.16) !important;
-    }
-    body.light-mode .btn-brand,
-    body.light-mode .btn-primary-glow,
-    body.light-mode .tab-nav-btn.is-active {
-      background: linear-gradient(135deg, #5B76AB 0%, #839BC7 100%) !important;
-      color: #FFFFFF !important;
-      border-color: rgba(91, 118, 171, 0.4) !important;
-      box-shadow: 0 6px 18px rgba(91, 118, 171, 0.24) !important;
-    }
-    body.light-mode .btn-brand *,
-    body.light-mode .btn-primary-glow *,
-    body.light-mode .tab-nav-btn.is-active *,
-    body.light-mode .tab-nav-btn.is-active #vault-count-pill {
-      color: #FFFFFF !important;
-    }
-    body.light-mode .tab-nav-btn.is-active #vault-count-pill {
-      background: rgba(255, 255, 255, 0.22) !important;
-      border-color: rgba(255, 255, 255, 0.35) !important;
-    }
-    body.light-mode .pill-secondary {
-      background: rgba(146, 168, 209, 0.18) !important;
-      border-color: rgba(91, 118, 171, 0.32) !important;
-      color: #162033 !important;
-    }
-    body.light-mode .badge-sand {
-      background: rgba(222, 205, 190, 0.50) !important;
-      border-color: rgba(184, 160, 141, 0.55) !important;
-      color: #4A3C31 !important;
-    }
-    body.light-mode .badge-serenity {
-      background: rgba(146, 168, 209, 0.24) !important;
-      border-color: rgba(91, 118, 171, 0.38) !important;
-      color: #2B426F !important;
-    }
-    body.light-mode [class*="bg-[#0B0F19]"],
-    body.light-mode [class*="bg-[#131B2E]"],
-    body.light-mode [class*="bg-[#182238]"],
-    body.light-mode [class*="bg-slate-950"],
-    body.light-mode [class*="bg-slate-900"] {
-      background-color: rgba(255, 252, 248, 0.88) !important;
-    }
-    body.light-mode [class*="bg-slate-800"] {
-      background-color: #E3EAF5 !important;
-    }
-    body.light-mode [class*="bg-white/"] {
-      background-color: rgba(91, 118, 171, 0.08) !important;
-    }
-    body.light-mode #settings-modal,
-    body.light-mode #sprint-quiz-modal,
-    body.light-mode #spotlight-vocab-modal,
-    body.light-mode #add-vocab-modal,
-    body.light-mode #add-topic-modal,
-    body.light-mode #share-community-modal,
-    body.light-mode #vstep-parser-modal,
-    body.light-mode #vstep-essay-review-modal,
-    body.light-mode #mistake-log-modal {
-      background-color: rgba(22, 32, 51, 0.42) !important;
-    }
-    body.light-mode #spotlight-vocab-body,
-    body.light-mode #add-topic-modal > form {
-      background: rgba(255, 252, 248, 0.96) !important;
-      border: 1px solid rgba(146, 168, 209, 0.40) !important;
-      box-shadow: 0 24px 56px rgba(91, 118, 171, 0.20) !important;
-    }
-    body.light-mode .text-white,
-    body.light-mode .text-slate-50,
-    body.light-mode .text-slate-100,
-    body.light-mode .text-slate-200,
-    body.light-mode #spk-topic-title {
-      color: #162033 !important;
-    }
-    body.light-mode .text-slate-300,
-    body.light-mode .text-slate-400,
-    body.light-mode .text-slate-500 {
-      color: #4B5A75 !important;
-    }
-    body.light-mode .text-\[\#38BDF8\] { color: #4E689B !important; }
-    body.light-mode .text-\[\#A5B4FC\],
-    body.light-mode .text-indigo-200,
-    body.light-mode .text-indigo-300 { color: #5B76AB !important; }
-    body.light-mode .text-emerald-200,
-    body.light-mode .text-emerald-300 { color: #047857 !important; }
-    body.light-mode .text-amber-200,
-    body.light-mode .text-amber-300 { color: #8A5314 !important; }
-    body.light-mode .text-rose-200,
-    body.light-mode .text-rose-300 { color: #BE123C !important; }
-    body.light-mode .text-pink-300 { color: #BE185D !important; }
-    body.light-mode .text-sky-300 { color: #2B426F !important; }
-    body.light-mode .text-orange-300 { color: #B45309 !important; }
-    body.light-mode .text-cyan-300 { color: #3D5685 !important; }
-    body.light-mode .text-violet-300 { color: #5B76AB !important; }
-    body.light-mode .text-teal-300 { color: #0F766E !important; }
-    body.light-mode .text-fuchsia-300 { color: #86198F !important; }
-    body.light-mode .bg-gradient-to-r.text-white,
-    body.light-mode .bg-gradient-to-r.text-white *,
-    body.light-mode .bg-rose-600.text-white,
-    body.light-mode .bg-rose-600.text-white * {
-      color: #FFFFFF !important;
-    }
-    body.light-mode [class*="border-white/"],
-    body.light-mode [class*="border-[#1E293B]"],
-    body.light-mode [class*="border-[#26344D]"],
-    body.light-mode [class*="border-[#2A3954]"] {
-      border-color: rgba(146, 168, 209, 0.34) !important;
-    }
-    body.light-mode input,
-    body.light-mode textarea,
-    body.light-mode select {
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      color: #162033 !important;
-      border-color: rgba(146, 168, 209, 0.42) !important;
-    }
-    body.light-mode input::placeholder,
-    body.light-mode textarea::placeholder {
-      color: #6B7A96 !important;
-    }
-    body.light-mode .dictation-input.is-correct {
       border-color: #16a34a !important;
       background-color: #f0fdf4 !important;
       color: #065f46 !important;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18) !important;
     }
-    body.light-mode .dictation-input.is-wrong {
+    .dictation-input.is-wrong {
       border-color: #dc2626 !important;
       background-color: #fef2f2 !important;
       color: #991b1b !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18) !important;
     }
-    body.light-mode kbd {
-      background-color: #EBF0F8 !important;
-      color: #162033 !important;
-      border-color: rgba(146, 168, 209, 0.45) !important;
+    body.dark-mode .dictation-input.is-correct {
+      border-color: #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      color: #a7f3d0 !important;
     }
-    body.light-mode #toast-container > div {
-      background: rgba(255, 252, 248, 0.96) !important;
-      border-color: rgba(146, 168, 209, 0.45) !important;
-      color: #162033 !important;
-      box-shadow: 0 12px 30px rgba(91, 118, 171, 0.14) !important;
-    }
-
-    /* Quick Search Instant Dropdown */
-    .quick-search-dropdown {
-      background: linear-gradient(145deg, rgba(20, 28, 46, 0.95), rgba(16, 22, 37, 0.97));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(222, 205, 190, 0.25);
-      box-shadow: 0 20px 44px rgba(6, 10, 20, 0.58);
-    }
-    body.light-mode .quick-search-dropdown {
-      background: rgba(255, 252, 248, 0.96) !important;
-      border-color: rgba(146, 168, 209, 0.42) !important;
-      box-shadow: 0 20px 44px rgba(91, 118, 171, 0.18) !important;
+    body.dark-mode .dictation-input.is-wrong {
+      border-color: #f43f5e !important;
+      background-color: rgba(244, 63, 94, 0.14) !important;
+      color: #fecdd3 !important;
     }
 
     /* Printable A4 Score Report */
@@ -622,7 +765,7 @@
       html, body {
         background: #FFFFFF !important;
         background-image: none !important;
-        color: #162033 !important;
+        color: #2D2522 !important;
         margin: 0 !important;
         padding: 0 !important;
         print-color-adjust: exact;
@@ -637,7 +780,7 @@
         width: 100% !important;
         max-width: none !important;
         background: #FFFFFF !important;
-        color: #162033 !important;
+        color: #2D2522 !important;
         font-family: 'Inter', system-ui, sans-serif !important;
         font-size: 11px !important;
         line-height: 1.4 !important;
@@ -649,45 +792,46 @@
         -webkit-print-color-adjust: exact;
       }
       .a4-card-border {
-        border: 1px solid #C6D4EC !important;
+        border: 1px solid #CBB0A6 !important;
       }
       .a4-header-accent {
-        color: #4E689B !important;
+        color: #8E564C !important;
       }
       .a4-sand-box {
-        background-color: #F7F2EC !important;
-        border: 1px solid #DECDBE !important;
+        background-color: #F8F5F3 !important;
+        border: 1px solid #CBB0A6 !important;
+        color: #2D2522 !important;
       }
       .a4-table {
         width: 100%;
         border-collapse: collapse;
       }
       .a4-table th {
-        background-color: #F7F2EC !important;
-        color: #162033 !important;
-        border: 1px solid #D5DEEE !important;
+        background-color: #F8F5F3 !important;
+        color: #2D2522 !important;
+        border: 1px solid #CBB0A6 !important;
         padding: 5px 7px !important;
         text-align: left;
         font-weight: 700;
       }
       .a4-table td {
-        border: 1px solid #D5DEEE !important;
+        border: 1px solid #E2D3CA !important;
         padding: 5px 7px !important;
-        color: #162033 !important;
+        color: #2D2522 !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen text-[#F7F3EE] antialiased selection:bg-[#92A8D1]/35 selection:text-white relative">
+<body class="min-h-screen antialiased selection:bg-[#A86E63]/25 relative">
 
-  <!-- Ambient Serenity & Sand Dollar Radial Glows -->
-  <div class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle at 12% 10%, rgba(146, 168, 209, 0.16) 0%, transparent 45%), radial-gradient(circle at 88% 86%, rgba(222, 205, 190, 0.11) 0%, transparent 45%);"></div>
+  <!-- Ambient Clay Kit Paper Glows -->
+  <div class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle at 14% 12%, rgba(168, 110, 99, 0.08) 0%, transparent 45%), radial-gradient(circle at 88% 86%, rgba(203, 176, 166, 0.16) 0%, transparent 48%);"></div>
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
 
   <!-- Floating Text Selection Popup ("Tra từ này") -->
-  <button id="selection-lookup-btn" type="button" class="hidden fixed z-[90] items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-white text-xs font-semibold shadow-xl shadow-indigo-950/60 border border-white/20 btn-primary-glow cursor-pointer">
+  <button id="selection-lookup-btn" type="button" class="hidden fixed z-[90] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold btn-brand cursor-pointer">
     <i data-lucide="search" class="w-3.5 h-3.5"></i>
     <span>Tra từ này</span>
   </button>
@@ -698,10 +842,10 @@
       <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-2 sm:gap-4 py-2.5 md:py-0 md:h-16">
         <!-- Left: Logo + Online Status Badge -->
         <div class="flex items-center gap-2 min-w-0 md:shrink-0 order-1">
-          <img src="./Meridian.png" alt="Meridian AI" class="w-9 h-9 rounded-xl object-cover shadow-md border border-white/15 shrink-0" />
+          <img src="./logo_v2.png" alt="Meridian AI" class="w-9 h-9 rounded-[10px] object-cover shadow-md border border-[rgba(168,110,99,0.35)] shrink-0" />
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap">
-              <span class="font-bold tracking-tight text-white text-sm sm:text-lg whitespace-nowrap">Meridian <span class="text-[#DECDBE]">AI</span></span>
+              <span class="font-bold tracking-tight text-[var(--text-primary)] text-sm sm:text-lg whitespace-nowrap">Meridian <span class="text-[var(--clay)]">AI</span></span>
               <span id="status-online-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 whitespace-nowrap shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
                 <span>Trực tuyến</span>
@@ -713,14 +857,14 @@
 
         <!-- Center: Dual-Mode Switcher -->
         <div class="flex items-center justify-center shrink-0 order-3 md:order-2 w-full md:w-auto">
-          <div class="inline-flex items-center p-1 rounded-xl bg-slate-900/70 backdrop-blur-md border border-white/10 shadow-inner" role="group" aria-label="Chuyển đổi thang điểm thi">
-            <button id="mode-btn-vstep" type="button" onclick="setExamMode('VSTEP')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <div class="seg-track inline-flex items-center rounded-full shadow-inner" role="group" aria-label="Chuyển đổi thang điểm thi">
+            <button id="mode-btn-vstep" type="button" onclick="setExamMode('VSTEP')" class="seg-btn px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
               <span class="w-1.5 h-1.5 rounded-full bg-current opacity-80"></span>
               <span class="hidden 2xl:inline">Chế độ: VSTEP (Thang 10 · B1/B2/C1)</span>
               <span class="2xl:hidden">VSTEP (Thang 10)</span>
             </button>
-            <span class="text-slate-500 px-0.5 text-xs select-none hidden sm:inline">⇄</span>
-            <button id="mode-btn-ielts" type="button" onclick="setExamMode('IELTS')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <span class="text-[var(--taupe)] px-0.5 text-xs select-none hidden sm:inline">⇄</span>
+            <button id="mode-btn-ielts" type="button" onclick="setExamMode('IELTS')" class="seg-btn px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
               <span class="w-1.5 h-1.5 rounded-full bg-current opacity-80"></span>
               <span class="hidden 2xl:inline">Chế độ: IELTS Học thuật (Thang 9.0)</span>
               <span class="2xl:hidden">IELTS (Thang 9.0)</span>
@@ -731,20 +875,20 @@
         <!-- Right: Reverse Ctrl+K Quick Search + Theme + Settings -->
         <div class="flex items-center gap-2 shrink-0 order-2 md:order-3">
           <div class="relative hidden lg:block w-60 xl:w-72" id="quick-search-wrap">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[var(--taupe)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="quick-dict-input" type="text" placeholder="Tra nhanh Anh ⇄ Việt..." autocomplete="off"
               oninput="handleQuickSearchInput(this.value, 'desktop')"
               onfocus="handleQuickSearchInput(this.value, 'desktop')"
-              class="w-full bg-[#131B2E] border border-[#1E293B] rounded-xl pl-9 pr-14 py-1.5 text-xs text-slate-100 placeholder-slate-400 glow-focus transition-all" />
-            <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-[#0B0F19] border border-[#1E293B] rounded">Ctrl+K</kbd>
+              class="search-pill-input w-full rounded-full pl-9 pr-14 py-1.5 text-xs transition-all" />
+            <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono rounded-full border">Ctrl+K</kbd>
             <div id="quick-search-dropdown" class="hidden quick-search-dropdown absolute left-0 right-0 top-full mt-2 rounded-2xl overflow-hidden z-50 max-h-[420px] overflow-y-auto"></div>
           </div>
-          <button type="button" onclick="toggleMobileQuickSearch()" class="lg:hidden p-2 rounded-xl bg-[#131B2E] border border-[#1E293B] text-slate-300 hover:text-white hover:border-[#92A8D1]/60 transition-colors cursor-pointer" title="Tra từ nhanh Anh ⇄ Việt">
+          <button type="button" onclick="toggleMobileQuickSearch()" class="lg:hidden p-2 rounded-full pill-secondary transition-colors cursor-pointer" title="Tra từ nhanh Anh ⇄ Việt">
             <i data-lucide="search" class="w-4 h-4"></i>
           </button>
-          <button id="btn-theme-toggle" type="button" onclick="toggleTheme()" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#131B2E] border border-[#1E293B] text-base hover:border-[#92A8D1]/60 transition-colors cursor-pointer shrink-0" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">☀️</button>
-          <button type="button" onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#131B2E] border border-[#1E293B] text-slate-200 hover:text-white hover:border-[#92A8D1]/60 text-xs font-medium transition-colors cursor-pointer" title="Cài đặt hồ sơ &amp; đồng bộ">
-            <i data-lucide="settings" class="w-4 h-4 text-[#92A8D1]"></i>
+          <button id="btn-theme-toggle" type="button" onclick="toggleTheme()" class="inline-flex items-center justify-center w-9 h-9 rounded-full pill-secondary text-base transition-colors cursor-pointer shrink-0" title="Chuyển sang giao diện Tối" aria-label="Đổi giao diện Sáng / Tối">🌙</button>
+          <button type="button" onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full pill-secondary text-xs font-medium transition-colors cursor-pointer" title="Cài đặt hồ sơ &amp; đồng bộ">
+            <i data-lucide="settings" class="w-4 h-4 text-[var(--clay)]"></i>
             <span class="hidden sm:inline">Cài đặt</span>
           </button>
         </div>
@@ -754,42 +898,44 @@
       <div id="mobile-quick-search-bar" class="hidden lg:hidden pb-3 pt-1 relative">
         <div class="flex items-center gap-2">
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[var(--taupe)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="quick-dict-input-mobile" type="text" placeholder="Tra từ tiếng Anh hoặc nghĩa tiếng Việt..." autocomplete="off"
               oninput="handleQuickSearchInput(this.value, 'mobile')"
               onfocus="handleQuickSearchInput(this.value, 'mobile')"
-              class="w-full bg-[#131B2E] border border-[#1E293B] rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-400 glow-focus" />
+              class="search-pill-input w-full rounded-full pl-9 pr-3 py-2 text-xs" />
           </div>
-          <button type="button" onclick="triggerMobileQuickSearch()" class="px-3 py-2 rounded-xl btn-brand text-xs font-semibold cursor-pointer">Tra</button>
+          <button type="button" onclick="triggerMobileQuickSearch()" class="px-4 py-2 rounded-full btn-brand text-xs font-semibold cursor-pointer">Tra</button>
         </div>
         <div id="quick-search-dropdown-mobile" class="hidden quick-search-dropdown absolute left-0 right-0 top-full mt-1 rounded-2xl overflow-hidden z-50 max-h-[360px] overflow-y-auto"></div>
       </div>
 
       <!-- 5-Tab Navigation Bar -->
-      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar border-t border-white/10 py-2" aria-label="Điều hướng chính">
-        <button id="tab-btn-vstep" type="button" onclick="switchTab('vstep')" class="tab-nav-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
-          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-          <span>📝 Phòng thi VSTEP</span>
-        </button>
-        <button id="tab-btn-lab" type="button" onclick="switchTab('lab')" class="tab-nav-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
-          <i data-lucide="file-check-2" class="w-4 h-4"></i>
-          <span>✍️ Phòng luyện Viết &amp; Đọc</span>
-        </button>
-        <button id="tab-btn-speaking" type="button" onclick="switchTab('speaking')" class="tab-nav-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
-          <i data-lucide="mic" class="w-4 h-4"></i>
-          <span>🎙️ Luyện Nói 1-1</span>
-        </button>
-        <button id="tab-btn-dictionary" type="button" onclick="switchTab('dictionary')" class="tab-nav-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>📖 Từ điển Thông minh</span>
-        </button>
-        <button id="tab-btn-vault" type="button" onclick="switchTab('vault')" class="tab-nav-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
-          <i data-lucide="layers" class="w-4 h-4"></i>
-          <span>🗂️ Kho Từ vựng</span>
-          <span id="vault-count-pill" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-[#0B0F19] text-[#DECDBE] border border-white/15">0</span>
-        </button>
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-[var(--border-card)] py-2" aria-label="Điều hướng chính">
+        <div class="seg-track inline-flex items-center gap-1 rounded-full shrink-0">
+          <button id="tab-btn-vstep" type="button" onclick="switchTab('vstep')" class="tab-nav-btn seg-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>📝 Phòng thi VSTEP</span>
+          </button>
+          <button id="tab-btn-lab" type="button" onclick="switchTab('lab')" class="tab-nav-btn seg-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            <span>✍️ Phòng luyện Viết &amp; Đọc</span>
+          </button>
+          <button id="tab-btn-speaking" type="button" onclick="switchTab('speaking')" class="tab-nav-btn seg-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            <i data-lucide="mic" class="w-4 h-4"></i>
+            <span>🎙️ Luyện Nói 1-1</span>
+          </button>
+          <button id="tab-btn-dictionary" type="button" onclick="switchTab('dictionary')" class="tab-nav-btn seg-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>📖 Từ điển Thông minh</span>
+          </button>
+          <button id="tab-btn-vault" type="button" onclick="switchTab('vault')" class="tab-nav-btn seg-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>🗂️ Kho Từ vựng</span>
+            <span id="vault-count-pill" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono border border-[var(--blush)]/40">0</span>
+          </button>
+        </div>
         <div class="ml-auto flex items-center gap-2 text-[11px] text-slate-400 shrink-0 pl-2">
-          <button type="button" onclick="openSettingsModal()" id="sync-status-indicator" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/60 border border-white/10 hover:border-[#92A8D1]/50 transition-colors cursor-pointer" title="Trạng thái đồng bộ đám mây"></button>
+          <button type="button" onclick="openSettingsModal()" id="sync-status-indicator" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-secondary text-[11px] transition-colors cursor-pointer" title="Trạng thái đồng bộ đám mây"></button>
         </div>
       </nav>
     </div>
@@ -822,12 +968,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex p-1 rounded-xl bg-[#0B0F19] border border-[#1E293B]">
-            <button type="button" onclick="setLabSkill('writing_task_1')" data-lab-skill="writing_task_1" class="lab-skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Viết Task 1</button>
-            <button type="button" onclick="setLabSkill('writing_task_2')" data-lab-skill="writing_task_2" class="lab-skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Viết Task 2</button>
-            <button type="button" onclick="setLabSkill('reading')" data-lab-skill="reading" class="lab-skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Đọc hiểu</button>
+          <div class="seg-track inline-flex rounded-full">
+            <button type="button" onclick="setLabSkill('writing_task_1')" data-lab-skill="writing_task_1" class="lab-skill-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">Viết Task 1</button>
+            <button type="button" onclick="setLabSkill('writing_task_2')" data-lab-skill="writing_task_2" class="lab-skill-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">Viết Task 2</button>
+            <button type="button" onclick="setLabSkill('reading')" data-lab-skill="reading" class="lab-skill-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">Đọc hiểu</button>
           </div>
-          <button type="button" onclick="loadLabSample()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl pill-secondary text-xs font-medium transition-colors cursor-pointer">
+          <button type="button" onclick="loadLabSample()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full pill-secondary text-xs font-medium transition-colors cursor-pointer">
             <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
             <span>Tải đề &amp; bài mẫu thử</span>
           </button>
@@ -899,10 +1045,10 @@
               class="w-full rounded-xl bg-[#0B0F19] border border-[#1E293B] p-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 leading-relaxed glow-focus resize-y"></textarea>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <button type="button" onclick="clearLabInputs()" class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#1E293B] text-xs text-slate-400 hover:text-white transition-colors cursor-pointer">
+              <button type="button" onclick="clearLabInputs()" class="px-4 py-2 rounded-full pill-secondary text-xs font-medium transition-colors cursor-pointer">
                 Xoá trắng
               </button>
-              <button id="btn-lab-submit" type="button" onclick="submitLabEvaluation()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-white text-xs sm:text-sm font-semibold btn-primary-glow cursor-pointer">
+              <button id="btn-lab-submit" type="button" onclick="submitLabEvaluation()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full btn-brand text-xs sm:text-sm font-semibold cursor-pointer">
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                 <span id="btn-lab-submit-text">Chấm bài &amp; Bóc tách từ vựng</span>
               </button>
@@ -943,11 +1089,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex p-1 rounded-xl bg-[#0B0F19] border border-[#1E293B]">
-            <button type="button" onclick="setSpeakingPart('part1')" data-spk-part="part1" class="spk-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Phần 1</button>
-            <button type="button" onclick="setSpeakingPart('part2')" data-spk-part="part2" class="spk-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Phần 2</button>
-            <button type="button" onclick="setSpeakingPart('part3')" data-spk-part="part3" class="spk-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Phần 3</button>
-            <button type="button" onclick="setSpeakingPart('full')" data-spk-part="full" class="spk-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">Đủ 3 phần</button>
+          <div class="seg-track inline-flex rounded-full">
+            <button type="button" onclick="setSpeakingPart('part1')" data-spk-part="part1" class="spk-part-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">Phần 1</button>
+            <button type="button" onclick="setSpeakingPart('part2')" data-spk-part="part2" class="spk-part-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">Phần 2</button>
+            <button type="button" onclick="setSpeakingPart('part3')" data-spk-part="part3" class="spk-part-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">Phần 3</button>
+            <button type="button" onclick="setSpeakingPart('full')" data-spk-part="full" class="spk-part-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">Đủ 3 phần</button>
           </div>
         </div>
       </div>
@@ -1155,11 +1301,11 @@
 
         <form onsubmit="handleDictionarySearchSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[var(--taupe)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="dict-search-input" type="text" placeholder="Nhập từ vựng hoặc cụm từ học thuật (vd: ubiquitous, mitigate, exacerbate, shed light on)..."
-              class="w-full bg-[#0B0F19] border border-[#1E293B] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 glow-focus" />
+              class="search-pill-input w-full rounded-full pl-11 pr-4 py-3 text-sm" />
           </div>
-          <button type="submit" class="px-6 py-3 rounded-xl btn-brand text-sm font-semibold cursor-pointer shrink-0">
+          <button type="submit" class="px-6 py-3 rounded-full btn-brand text-sm font-semibold cursor-pointer shrink-0">
             Tra từ điển
           </button>
         </form>
@@ -1246,36 +1392,36 @@
         <!-- Compact Unified Control Row: 3 Sub-tabs + Source Filter -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pt-0.5">
           <!-- 3 Sub-tabs Segmented Control -->
-          <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-xl bg-slate-950/65 border border-white/[0.08]">
-            <button type="button" id="vault-subtab-all" onclick="setVaultSubTab('all')" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2">
+          <div class="seg-track inline-flex flex-wrap sm:flex-nowrap items-center gap-1 rounded-full">
+            <button type="button" id="vault-subtab-all" onclick="setVaultSubTab('all')" class="seg-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2">
               <i data-lucide="library" class="w-3.5 h-3.5"></i>
               <span>Kho từ vựng tổng hợp</span>
-              <span id="subtab-all-count" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">0</span>
+              <span id="subtab-all-count" class="px-1.5 py-0.5 rounded-full bg-white/15 font-mono text-[10px]">0</span>
             </button>
-            <button type="button" id="vault-subtab-topics" onclick="setVaultSubTab('topics')" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2">
+            <button type="button" id="vault-subtab-topics" onclick="setVaultSubTab('topics')" class="seg-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2">
               <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
               <span>Từ vựng theo chủ đề</span>
-              <span id="subtab-topics-count" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">0/12</span>
+              <span id="subtab-topics-count" class="px-1.5 py-0.5 rounded-full bg-white/15 font-mono text-[10px]">0/12</span>
             </button>
-            <button type="button" id="vault-subtab-community" onclick="setVaultSubTab('community')" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2">
+            <button type="button" id="vault-subtab-community" onclick="setVaultSubTab('community')" class="seg-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2">
               <span>🌐 Kho Cộng Đồng</span>
-              <span id="subtab-community-count" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">0</span>
+              <span id="subtab-community-count" class="px-1.5 py-0.5 rounded-full bg-white/15 font-mono text-[10px]">0</span>
             </button>
           </div>
 
           <!-- Source Filter Bar (All / User Personal / Oxford Core) -->
-          <div id="vault-source-filter-bar" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-950/65 border border-white/[0.08] self-start lg:self-auto" role="group" aria-label="Bộ lọc nguồn từ vựng">
-            <button type="button" onclick="setVaultFilterSource('ALL')" data-vsource="ALL" class="vsource-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <div id="vault-source-filter-bar" class="seg-track inline-flex flex-wrap items-center gap-1 rounded-full self-start lg:self-auto" role="group" aria-label="Bộ lọc nguồn từ vựng">
+            <button type="button" onclick="setVaultFilterSource('ALL')" data-vsource="ALL" class="vsource-btn seg-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
               <span>Tất cả</span>
-              <span id="vsource-count-all" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">0</span>
+              <span id="vsource-count-all" class="px-1.5 py-0.5 rounded-full bg-white/15 font-mono text-[10px]">0</span>
             </button>
-            <button type="button" onclick="setVaultFilterSource('USER')" data-vsource="USER" class="vsource-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+            <button type="button" onclick="setVaultFilterSource('USER')" data-vsource="USER" class="vsource-btn seg-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
               <span>Từ của tôi</span>
-              <span id="vsource-count-user" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">0</span>
+              <span id="vsource-count-user" class="px-1.5 py-0.5 rounded-full bg-white/15 font-mono text-[10px]">0</span>
             </button>
-            <button type="button" onclick="setVaultFilterSource('CORE')" data-vsource="CORE" class="vsource-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+            <button type="button" onclick="setVaultFilterSource('CORE')" data-vsource="CORE" class="vsource-btn seg-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
               <span>Kho lõi Oxford</span>
-              <span id="vsource-count-core" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">0</span>
+              <span id="vsource-count-core" class="px-1.5 py-0.5 rounded-full bg-white/15 font-mono text-[10px]">0</span>
             </button>
           </div>
         </div>
@@ -1284,56 +1430,56 @@
         <div id="vault-cefr-filter-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] font-semibold text-slate-400 mr-1 flex items-center gap-1">
-              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#92A8D1]"></i>
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[var(--clay)]"></i>
               <span>Cấp bậc CEFR:</span>
             </span>
-            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-950/65 border border-white/[0.08]" role="group" aria-label="Bộ lọc cấp bậc CEFR">
-              <button type="button" onclick="setVaultFilterLevel('ALL')" data-vlevel="ALL" class="vlevel-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+            <div class="seg-track inline-flex flex-wrap items-center gap-1 rounded-full" role="group" aria-label="Bộ lọc cấp bậc CEFR">
+              <button type="button" onclick="setVaultFilterLevel('ALL')" data-vlevel="ALL" class="vlevel-btn seg-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
                 <span>Tất cả</span>
-                <span id="vlevel-count-ALL" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">0</span>
+                <span id="vlevel-count-ALL" class="px-1.5 py-0.5 rounded-full bg-white/15 font-mono text-[10px]">0</span>
               </button>
-              <button type="button" onclick="setVaultFilterLevel('B1')" data-vlevel="B1" class="vlevel-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="B1 · Trung cấp (Từ thông dụng, dễ tiếp cận)">
+              <button type="button" onclick="setVaultFilterLevel('B1')" data-vlevel="B1" class="vlevel-btn seg-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="B1 · Trung cấp (Từ thông dụng, dễ tiếp cận)">
                 <span>B1 · Trung cấp</span>
-                <span id="vlevel-count-B1" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">0</span>
+                <span id="vlevel-count-B1" class="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">0</span>
               </button>
-              <button type="button" onclick="setVaultFilterLevel('B2')" data-vlevel="B2" class="vlevel-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="B2 · Trung cao cấp (VSTEP B2 / IELTS 5.5–6.5)">
+              <button type="button" onclick="setVaultFilterLevel('B2')" data-vlevel="B2" class="vlevel-btn seg-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="B2 · Trung cao cấp (VSTEP B2 / IELTS 5.5–6.5)">
                 <span>B2 · Trung cao</span>
-                <span id="vlevel-count-B2" class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px]">0</span>
+                <span id="vlevel-count-B2" class="px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-mono text-[10px]">0</span>
               </button>
-              <button type="button" onclick="setVaultFilterLevel('C1')" data-vlevel="C1" class="vlevel-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="C1 · Học thuật cao cấp (VSTEP C1 / IELTS 7.0–8.0)">
+              <button type="button" onclick="setVaultFilterLevel('C1')" data-vlevel="C1" class="vlevel-btn seg-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="C1 · Học thuật cao cấp (VSTEP C1 / IELTS 7.0–8.0)">
                 <span>C1 · Cao cấp</span>
-                <span id="vlevel-count-C1" class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-[10px]">0</span>
+                <span id="vlevel-count-C1" class="px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-[10px]">0</span>
               </button>
-              <button type="button" onclick="setVaultFilterLevel('C2')" data-vlevel="C2" class="vlevel-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="C2 · Thành thạo / Từ khó chuyên sâu (IELTS 8.5–9.0)">
+              <button type="button" onclick="setVaultFilterLevel('C2')" data-vlevel="C2" class="vlevel-btn seg-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5" title="C2 · Thành thạo / Từ khó chuyên sâu (IELTS 8.5–9.0)">
                 <span>C2 · Từ khó</span>
-                <span id="vlevel-count-C2" class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px]">0</span>
+                <span id="vlevel-count-C2" class="px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-mono text-[10px]">0</span>
               </button>
             </div>
           </div>
-          <span class="text-[11px] text-slate-400 hidden xl:inline">Mẹo: Bấm trực tiếp vào nhãn <strong class="text-[#DECDBE]">B1/B2/C1/C2</strong> trên thẻ từ để đổi cấp độ theo ý bạn.</span>
+          <span class="text-[11px] text-slate-400 hidden xl:inline">Mẹo: Bấm trực tiếp vào nhãn <strong class="text-[var(--clay)]">B1/B2/C1/C2</strong> trên thẻ từ để đổi cấp độ theo ý bạn.</span>
         </div>
 
         <!-- Sub-tab 1 Toolbar: All Vocabulary -->
         <div id="vault-all-toolbar" class="flex flex-col xl:flex-row xl:items-center gap-2.5 pt-2.5 border-t border-white/[0.06]">
           <div class="flex flex-wrap items-center gap-2">
             <!-- Mode Filter -->
-            <div class="inline-flex p-1 rounded-xl bg-slate-950/65 border border-white/[0.08]">
-              <button type="button" onclick="setVaultFilterMode('ALL')" data-vmode="ALL" class="vmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">Tất cả</button>
-              <button type="button" onclick="setVaultFilterMode('VSTEP')" data-vmode="VSTEP" class="vmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">VSTEP</button>
-              <button type="button" onclick="setVaultFilterMode('IELTS')" data-vmode="IELTS" class="vmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">IELTS</button>
+            <div class="seg-track inline-flex rounded-full">
+              <button type="button" onclick="setVaultFilterMode('ALL')" data-vmode="ALL" class="vmode-btn seg-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">Tất cả</button>
+              <button type="button" onclick="setVaultFilterMode('VSTEP')" data-vmode="VSTEP" class="vmode-btn seg-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">VSTEP</button>
+              <button type="button" onclick="setVaultFilterMode('IELTS')" data-vmode="IELTS" class="vmode-btn seg-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">IELTS</button>
             </div>
 
             <!-- List / 3D Flashcards / Dictation Switcher -->
-            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-950/65 border border-white/[0.08]">
-              <button type="button" onclick="setVaultView('list')" id="vault-view-list-btn" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+            <div class="seg-track inline-flex flex-wrap rounded-full">
+              <button type="button" onclick="setVaultView('list')" id="vault-view-list-btn" class="seg-btn px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
                 <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
                 <span>Danh sách thẻ</span>
               </button>
-              <button type="button" onclick="setVaultView('flashcard')" id="vault-view-flashcard-btn" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+              <button type="button" onclick="setVaultView('flashcard')" id="vault-view-flashcard-btn" class="seg-btn px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
                 <i data-lucide="gallery-horizontal" class="w-3.5 h-3.5"></i>
                 <span>Thẻ lật 3D</span>
               </button>
-              <button type="button" onclick="setVaultView('dictation')" id="vault-view-dictation-btn" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+              <button type="button" onclick="setVaultView('dictation')" id="vault-view-dictation-btn" class="seg-btn px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
                 <span>✍️ Nghe &amp; Gõ chính tả</span>
               </button>
             </div>
@@ -1341,14 +1487,14 @@
 
           <!-- Search Input -->
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--taupe)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="vault-search-input" type="text" oninput="setVaultSearch(this.value)" placeholder="Lọc nhanh từ tiếng Anh, nghĩa tiếng Việt (có/không dấu) hoặc cụm từ..."
-              class="w-full bg-slate-950/65 border border-white/[0.08] rounded-xl pl-8 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 glow-focus" />
+              class="search-pill-input w-full rounded-full pl-9 pr-4 py-2 text-xs" />
           </div>
 
           <!-- Random Word Spotlight Button -->
-          <button id="btn-random-spotlight" type="button" onclick="openRandomSpotlightWord(false)" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl pill-secondary text-xs font-semibold transition-colors cursor-pointer shrink-0">
-            <i data-lucide="dices" class="w-3.5 h-3.5 text-[#DECDBE]"></i>
+          <button id="btn-random-spotlight" type="button" onclick="openRandomSpotlightWord(false)" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full pill-secondary text-xs font-semibold transition-colors cursor-pointer shrink-0">
+            <i data-lucide="dices" class="w-3.5 h-3.5 text-[var(--clay)]"></i>
             <span>Từ ngẫu nhiên</span>
           </button>
         </div>
@@ -1356,12 +1502,12 @@
         <!-- Sub-tab 2 Toolbar: Vocabulary by Topic -->
         <div id="vault-topics-toolbar" class="hidden flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2.5 border-t border-white/[0.06]">
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-[#92A8D1] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[var(--taupe)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="vault-topic-search-input" type="text" oninput="setVaultTopicSearch(this.value)" placeholder="Tìm tên chủ đề hoặc gõ từ tiếng Anh / nghĩa tiếng Việt để lọc..."
-              class="w-full bg-slate-950/80 border border-white/10 rounded-xl pl-10 pr-20 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 glow-focus" />
-            <button id="btn-clear-topic-search" type="button" onclick="setVaultTopicSearch('')" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium text-slate-200 cursor-pointer">Xoá lọc</button>
+              class="search-pill-input w-full rounded-full pl-10 pr-20 py-2.5 text-xs sm:text-sm" />
+            <button id="btn-clear-topic-search" type="button" onclick="setVaultTopicSearch('')" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full pill-secondary text-[11px] font-medium cursor-pointer">Xoá lọc</button>
           </div>
-          <button id="btn-open-add-topic" type="button" onclick="openAddTopicModal()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl btn-brand text-xs sm:text-sm font-semibold cursor-pointer shrink-0">
+          <button id="btn-open-add-topic" type="button" onclick="openAddTopicModal()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full btn-brand text-xs sm:text-sm font-semibold cursor-pointer shrink-0">
             <i data-lucide="folder-plus" class="w-4 h-4"></i>
             <span>+ Thêm chủ đề</span>
           </button>
@@ -1370,20 +1516,20 @@
         <!-- Sub-tab 3 Toolbar: Community Vault -->
         <div id="vault-community-toolbar" class="hidden flex flex-col lg:flex-row lg:items-center gap-2.5 pt-2.5 border-t border-white/[0.06]">
           <div class="flex flex-wrap items-center gap-2">
-            <select id="community-topic-filter" onchange="setCommunityTopicFilter(this.value)" class="bg-slate-950/75 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-100 glow-focus">
+            <select id="community-topic-filter" onchange="setCommunityTopicFilter(this.value)" class="rounded-full px-3.5 py-2 text-xs glow-focus">
               <option value="ALL">Tất cả chủ đề</option>
             </select>
-            <div class="inline-flex p-1 rounded-xl bg-slate-950/65 border border-white/[0.08]">
-              <button type="button" id="community-sort-popular" onclick="setCommunitySort('popular')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">🔥 Nhiều đề xuất nhất</button>
-              <button type="button" id="community-sort-recent" onclick="setCommunitySort('recent')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">🕒 Mới nhất</button>
+            <div class="seg-track inline-flex rounded-full">
+              <button type="button" id="community-sort-popular" onclick="setCommunitySort('popular')" class="seg-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">🔥 Nhiều đề xuất nhất</button>
+              <button type="button" id="community-sort-recent" onclick="setCommunitySort('recent')" class="seg-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">🕒 Mới nhất</button>
             </div>
           </div>
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--taupe)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="community-search-input" type="text" oninput="setCommunitySearch(this.value)" placeholder="Tìm từ vựng cộng đồng theo từ, nghĩa tiếng Việt hoặc người đóng góp..."
-              class="w-full bg-slate-950/65 border border-white/[0.08] rounded-xl pl-8 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 glow-focus" />
+              class="search-pill-input w-full rounded-full pl-9 pr-4 py-2 text-xs" />
           </div>
-          <button type="button" onclick="loadCommunityVocab(true)" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl pill-secondary text-xs font-semibold cursor-pointer shrink-0">
+          <button type="button" onclick="loadCommunityVocab(true)" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full pill-secondary text-xs font-semibold cursor-pointer shrink-0">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span>Làm mới Kho chung</span>
           </button>
@@ -2259,20 +2405,21 @@
       const container = document.getElementById('toast-container');
       if (!container) return;
       const styles = {
-        success: { border: 'border-emerald-500/40', icon: 'check-circle-2', color: 'text-emerald-400', bar: 'bg-emerald-500' },
-        error: { border: 'border-rose-500/40', icon: 'alert-circle', color: 'text-rose-400', bar: 'bg-rose-500' },
-        warning: { border: 'border-amber-500/40', icon: 'alert-triangle', color: 'text-amber-400', bar: 'bg-amber-500' },
-        info: { border: 'border-[#38BDF8]/40', icon: 'info', color: 'text-[#38BDF8]', bar: 'bg-[#38BDF8]' }
+        success: { icon: 'check-circle-2', iconCls: 'bg-[var(--clay)]/15 text-[var(--clay-ink-aa)] border-[var(--clay)]/35' },
+        error: { icon: 'alert-circle', iconCls: 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/35' },
+        warning: { icon: 'alert-triangle', iconCls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' },
+        info: { icon: 'info', iconCls: 'bg-[var(--clay)]/15 text-[var(--clay-ink-aa)] border-[var(--clay)]/35' }
       };
       const st = styles[type] || styles.info;
 
       const el = document.createElement('div');
-      el.className = `pointer-events-auto relative overflow-hidden rounded-xl bg-[#131B2E] border ${st.border} shadow-2xl p-3.5 pr-8 flex items-start gap-2.5 animate-fade-up`;
+      el.className = 'pointer-events-auto clay-toast relative overflow-hidden rounded-2xl p-3.5 pr-9 flex items-start gap-2.5 animate-fade-up';
       el.innerHTML = `
-        <span class="absolute left-0 top-0 bottom-0 w-1 ${st.bar}"></span>
-        <i data-lucide="${st.icon}" class="w-4 h-4 ${st.color} shrink-0 mt-0.5"></i>
-        <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(message)}</p>
-        <button type="button" class="absolute top-2.5 right-2.5 text-slate-400 hover:text-white cursor-pointer" aria-label="Close">
+        <span class="w-6 h-6 rounded-full border ${st.iconCls} flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="${st.icon}" class="w-3.5 h-3.5"></i>
+        </span>
+        <p class="text-xs font-medium leading-relaxed text-[var(--text-primary)]">${escapeHtml(message)}</p>
+        <button type="button" class="absolute top-2.5 right-2.5 text-[var(--text-muted-aa)] hover:text-[var(--text-primary)] cursor-pointer" aria-label="Close">
           <i data-lucide="x" class="w-3.5 h-3.5"></i>
         </button>
       `;
@@ -3068,7 +3215,7 @@
       const baseUrl = getFirebaseVaultBaseUrl();
       if (!baseUrl) {
         renderSyncStatus();
-        if (notify) showToast('Vui lòng nhập Firebase Database URL và Sync Code trong Cài đặt.', 'warning');
+        if (notify) showToast('Vui lòng nhập Mã đồng bộ (Sync Code) trong Cài đặt.', 'warning');
         return { ok: false, added: 0, updated: 0 };
       }
       if (UIState.isFirebaseSyncing) return { ok: false, added: 0, updated: 0 };
@@ -3415,11 +3562,16 @@
         bodyPayload.temperature = temperature;
       }
 
+      const proxyUrl = '/api/gemini';
+      if (window.location?.protocol === 'file:') {
+        console.warn('[Meridian Proxy]', 'Đang mở trang qua giao thức file:// nên điểm cuối /api/gemini không khả dụng cục bộ.');
+      }
+
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
 
       try {
-        const response = await fetch('/api/gemini', {
+        const response = await fetch(proxyUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(bodyPayload),
@@ -3427,26 +3579,41 @@
         });
         clearTimeout(timer);
 
+        const rawResponse = await response.text();
+        let parsedBody = null;
+        try {
+          parsedBody = rawResponse ? JSON.parse(rawResponse) : null;
+        } catch (_) {}
+
         if (!response.ok) {
           let errMessage = 'Hệ thống đang bận, vui lòng thử lại sau vài giây.';
           if (response.status === 413) {
             errMessage = 'Tệp đính kèm quá lớn (tối đa 4MB). Vui lòng chọn tệp nhẹ hơn.';
-          } else {
-            try {
-              const errJson = await response.json();
-              if (errJson?.error && !/gemini|api/i.test(errJson.error)) {
-                errMessage = errJson.error;
-              }
-            } catch (_) {}
+          } else if (parsedBody?.error && !/gemini|api/i.test(parsedBody.error)) {
+            errMessage = parsedBody.error;
           }
+          if (response.status === 404 || response.status === 405) {
+            console.warn('[Meridian Proxy]', `Điểm cuối ${proxyUrl} trả về HTTP ${response.status}. Kiểm tra cấu hình định tuyến máy chủ.`);
+          }
+          console.error('[Meridian Proxy Error]', {
+            status: response.status,
+            url: proxyUrl,
+            rawResponse: rawResponse.slice(0, 600),
+            error: errMessage
+          });
           showToast(errMessage, 'error', 4800);
           throw new Error(errMessage);
         }
 
-        const data = await response.json();
-        const rawText = data?.text || '';
+        const rawText = parsedBody?.text || '';
         if (!rawText) {
           const emptyMsg = 'Hệ thống đang bận, vui lòng thử lại sau vài giây.';
+          console.error('[Meridian Proxy Error]', {
+            status: response.status,
+            url: proxyUrl,
+            rawResponse: rawResponse.slice(0, 600),
+            error: emptyMsg
+          });
           showToast(emptyMsg, 'error', 4200);
           throw new Error(emptyMsg);
         }
@@ -3456,13 +3623,31 @@
         clearTimeout(timer);
         if (err?.name === 'AbortError') {
           const timeoutMsg = 'Hệ thống đang bận, vui lòng thử lại sau vài giây.';
+          console.error('[Meridian Proxy Error]', {
+            status: 408,
+            url: proxyUrl,
+            rawResponse: '',
+            error: err
+          });
           showToast(timeoutMsg, 'warning', 4500);
           throw new Error(timeoutMsg);
         }
         if (err && err.message && err.message !== 'Failed to fetch') {
+          console.error('[Meridian Proxy Error]', {
+            status: 0,
+            url: proxyUrl,
+            rawResponse: '',
+            error: err
+          });
           throw err;
         }
         const netMsg = 'Hệ thống đang bận, vui lòng thử lại sau vài giây.';
+        console.error('[Meridian Proxy Error]', {
+          status: 0,
+          url: proxyUrl,
+          rawResponse: '',
+          error: err
+        });
         showToast(netMsg, 'error', 4500);
         throw new Error(netMsg);
       }
@@ -3512,8 +3697,8 @@
     function renderModeSwitcher() {
       const btnV = document.getElementById('mode-btn-vstep');
       const btnI = document.getElementById('mode-btn-ielts');
-      const activeCls = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer btn-brand shadow-md';
-      const idleCls = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-white';
+      const activeCls = 'seg-btn is-active px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer';
+      const idleCls = 'seg-btn px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer';
 
       if (btnV) btnV.className = AppState.mode === 'VSTEP' ? activeCls : idleCls;
       if (btnI) btnI.className = AppState.mode === 'IELTS' ? activeCls : idleCls;
@@ -3529,11 +3714,11 @@
       if (activePanel) activePanel.classList.remove('hidden');
 
       document.querySelectorAll('.tab-nav-btn').forEach((b) => {
-        b.className = 'tab-nav-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer text-slate-400 hover:text-white hover:bg-[#131B2E]';
+        b.className = 'tab-nav-btn seg-btn shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer';
       });
       const activeBtn = document.getElementById(`tab-btn-${tab}`);
       if (activeBtn) {
-        activeBtn.className = 'tab-nav-btn is-active shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer';
+        activeBtn.className = 'tab-nav-btn seg-btn is-active shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer';
       }
 
       if (tab === 'vstep') {
@@ -3711,11 +3896,12 @@ Return STRICT JSON object with a "words" array:
         const topicNorm = normalizeVi(item.topic || '');
 
         let score = 0;
+        let matchedByMeaning = false;
         if (wordNorm === qNorm) score = 1000;
-        else if (meaningNorm === qNorm) score = 950;
+        else if (meaningNorm === qNorm) { score = 950; matchedByMeaning = true; }
         else if (wordNorm.startsWith(qNorm)) score = 850;
-        else if (meaningNorm.startsWith(qNorm)) score = 800;
-        else if (meaningNorm.includes(qNorm)) score = 700;
+        else if (meaningNorm.startsWith(qNorm)) { score = 800; matchedByMeaning = true; }
+        else if (meaningNorm.includes(qNorm)) { score = 700; matchedByMeaning = true; }
         else if (wordNorm.includes(qNorm)) score = 650;
         else if (collocsNorm.includes(qNorm)) score = 500;
         else if (topicNorm.includes(qNorm)) score = 350;
@@ -3724,7 +3910,8 @@ Return STRICT JSON object with a "words" array:
           scored.push({
             score: score + entry.priority,
             item,
-            sourceLabel
+            sourceLabel,
+            matchedByMeaning
           });
         }
       });
@@ -3823,8 +4010,8 @@ Return STRICT JSON object with a "words" array:
       document.querySelectorAll('.lab-skill-btn').forEach((btn) => {
         const active = btn.dataset.labSkill === UIState.labSkill;
         btn.className = active
-          ? 'lab-skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#6366F1] text-white shadow'
-          : 'lab-skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-white';
+          ? 'lab-skill-btn seg-btn is-active px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer'
+          : 'lab-skill-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer';
       });
 
       if (badge) {
@@ -3946,7 +4133,8 @@ Return STRICT JSON object with a "words" array:
       const newlyAdded = [];
 
       items.forEach((raw) => {
-        const word = (raw.word || '').trim();
+        if (!raw || typeof raw !== 'object') return;
+        const word = String(raw.word || '').trim();
         const slug = toSlug(word);
         if (!word || !slug) return;
         if (existingMap.has(slug)) return;
@@ -4278,8 +4466,8 @@ Return STRICT JSON with this exact schema:
                 <p class="text-xs text-rose-200/90 leading-relaxed">${escapeHtml(errMsg)}</p>
               </div>
               <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <button type="button" onclick="submitLabEvaluation()" class="px-4 py-2 rounded-xl btn-brand text-xs font-semibold cursor-pointer">
-                  Thử chấm lại
+                <button type="button" onclick="submitLabEvaluation()" class="px-4 py-2 rounded-full btn-brand text-xs font-semibold cursor-pointer">
+                  Thử gửi lại
                 </button>
               </div>
             </div>
@@ -4676,8 +4864,8 @@ Return STRICT JSON with this exact schema:
       document.querySelectorAll('.spk-part-btn').forEach((b) => {
         const active = b.dataset.spkPart === UIState.speakingPart;
         b.className = active
-          ? 'spk-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#6366F1] text-white shadow'
-          : 'spk-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-white';
+          ? 'spk-part-btn seg-btn is-active px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer'
+          : 'spk-part-btn seg-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer';
       });
 
       const stepper = document.getElementById('spk-full-stepper');
@@ -4694,8 +4882,8 @@ Return STRICT JSON with this exact schema:
       document.querySelectorAll('.full-step-btn').forEach((b) => {
         const active = Number(b.dataset.fullStep) === UIState.speakingFullStep;
         b.className = active
-          ? 'full-step-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold cursor-pointer bg-[#38BDF8] text-slate-950'
-          : 'full-step-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold cursor-pointer bg-[#0B0F19] text-slate-400 border border-[#1E293B]';
+          ? 'full-step-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold cursor-pointer btn-brand'
+          : 'full-step-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold cursor-pointer pill-secondary';
       });
 
       const effPart = getEffectiveSpeakingPart();
@@ -5205,7 +5393,8 @@ Return STRICT JSON with this exact schema:
         canvas.height = canvas.clientHeight;
         analyser.getByteFrequencyData(dataArray);
 
-        ctx.fillStyle = '#0B0F19';
+        const isDark = document.body.classList.contains('dark-mode');
+        ctx.fillStyle = isDark ? '#191514' : '#F8F5F3';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         const barCount = 40;
@@ -5219,8 +5408,8 @@ Return STRICT JSON with this exact schema:
           const y = (canvas.height - barHeight) / 2;
 
           const grad = ctx.createLinearGradient(0, y, 0, y + barHeight);
-          grad.addColorStop(0, '#38BDF8');
-          grad.addColorStop(1, '#6366F1');
+          grad.addColorStop(0, isDark ? '#C2867A' : '#A86E63');
+          grad.addColorStop(1, isDark ? '#8F766D' : '#CBB0A6');
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.roundRect ? ctx.roundRect(x, y, barWidth, barHeight, 3) : ctx.fillRect(x, y, barWidth, barHeight);
@@ -5397,6 +5586,7 @@ Return STRICT JSON with this exact schema:
 
     async function submitSpeakingTurn() {
       if (UIState.speakingIsLoading) return;
+      UIState.speakingLastAction = 'turn';
       if (UIState.isSpeechRecognizing && UIState.speechRecognizer) {
         try { UIState.speechRecognizer.stop(); } catch (_) {}
       }
@@ -5472,7 +5662,7 @@ Return STRICT JSON with this exact schema:
 
         const turnResult = await callGeminiAI(turnPrompt, {
           expectJson: true,
-          timeoutMs: 20000,
+          timeoutMs: 45000,
           maxTokens: 1536,
           temperature: 0.35
         });
@@ -5512,6 +5702,7 @@ Return STRICT JSON with this exact schema:
 
     async function submitSpeakingEvaluation() {
       if (UIState.speakingIsLoading) return;
+      UIState.speakingLastAction = 'audio';
       if (!UIState.recBase64) {
         showToast('Chưa có dữ liệu ghi âm. Hãy thu âm hoặc tải file audio lên trước.', 'warning');
         return;
@@ -5588,7 +5779,7 @@ Return STRICT JSON matching this schema:
 
         const result = await callGeminiAI(evalPrompt, {
           expectJson: true,
-          timeoutMs: 20000,
+          timeoutMs: 45000,
           maxTokens: 2048,
           systemInstruction,
           inlineParts: [{ inlineData: { mimeType: UIState.recMimeType, data: UIState.recBase64 } }],
@@ -5621,6 +5812,14 @@ Return STRICT JSON matching this schema:
       }
     }
 
+    function retrySpeakingLastAction() {
+      if (UIState.speakingLastAction === 'audio') {
+        submitSpeakingEvaluation();
+      } else {
+        submitSpeakingTurn();
+      }
+    }
+
     function renderSpeakingEmptyOrError(errMsg = '') {
       const panel = document.getElementById('spk-result-panel');
       if (!panel) return;
@@ -5633,6 +5832,11 @@ Return STRICT JSON matching this schema:
             <div class="rounded-2xl bg-rose-950/40 border border-rose-500/40 p-4 max-w-lg space-y-1.5">
               <p class="text-sm font-bold text-rose-300">Không thể xử lý phản hồi Nói</p>
               <p class="text-xs text-rose-200/90 leading-relaxed">${escapeHtml(errMsg)}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" onclick="retrySpeakingLastAction()" class="px-4 py-2 rounded-full btn-brand text-xs font-semibold cursor-pointer">
+                Thử gửi lại
+              </button>
             </div>
           </div>
         `;
@@ -5769,7 +5973,7 @@ Return STRICT JSON matching this schema:
         return;
       }
 
-      const mispronounced = (res.pronunciation?.mispronounced_words || []).map((m) => `
+      const mispronounced = (Array.isArray(res.pronunciation?.mispronounced_words) ? res.pronunciation.mispronounced_words : []).filter((m) => m && m.word).map((m) => `
         <div class="rounded-xl glass-subcard p-3 flex items-start justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
@@ -5786,9 +5990,9 @@ Return STRICT JSON matching this schema:
         </div>
       `).join('');
 
-      const fillers = (res.intonation_and_fluency?.filler_words || []).map((f) => `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 font-mono text-[11px] text-amber-200">${escapeHtml(f)}</span>`).join('');
+      const fillers = (Array.isArray(res.intonation_and_fluency?.filler_words) ? res.intonation_and_fluency.filler_words : []).filter(Boolean).map((f) => `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 font-mono text-[11px] text-amber-200">${escapeHtml(f)}</span>`).join('');
 
-      const grammarFixes = (res.grammar_and_vocab?.grammar_fixes || []).map((g) => `
+      const grammarFixes = (Array.isArray(res.grammar_and_vocab?.grammar_fixes) ? res.grammar_and_vocab.grammar_fixes : []).filter((g) => g && typeof g === 'object').map((g) => `
         <div class="rounded-xl bg-[#0B0F19] border border-[#1E293B] p-3 text-xs space-y-1">
           <div class="text-rose-300 line-through">${escapeHtml(g.spoken || '')}</div>
           <div class="text-emerald-300 font-semibold">→ ${escapeHtml(g.corrected || '')}</div>
@@ -5796,7 +6000,7 @@ Return STRICT JSON matching this schema:
         </div>
       `).join('');
 
-      const vocabUpgrades = (res.grammar_and_vocab?.vocab_upgrades || []).map((v) => `
+      const vocabUpgrades = (Array.isArray(res.grammar_and_vocab?.vocab_upgrades) ? res.grammar_and_vocab.vocab_upgrades : []).filter((v) => v && typeof v === 'object').map((v) => `
         <div class="rounded-xl bg-[#0B0F19] border border-[#1E293B] p-3 flex items-center justify-between gap-2 text-xs">
           <div class="space-y-0.5">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -6109,14 +6313,15 @@ Return STRICT JSON matching this schema:
       const rawInput = String(rawQuery || '').trim();
       if (!rawInput) return;
 
-      // Support reverse Vietnamese-to-English lookup if user submits Vietnamese in Dictionary bar
+      // Support reverse Vietnamese-to-English lookup (accented or unaccented)
       let word = rawInput;
       const directSlug = toSlug(rawInput);
       const exactEnglish = (UIState.coreVocab || []).some((v) => toSlug(v.slug || v.word) === directSlug)
-        || (AppState.vocabVault || []).some((v) => toSlug(v.slug || v.word) === directSlug);
-      if (!exactEnglish && hasVietnameseDiacriticsOrPhrase(rawInput)) {
+        || (AppState.vocabVault || []).some((v) => toSlug(v.slug || v.word) === directSlug)
+        || (UIState.communityVocab || []).some((v) => toSlug(v.slug || v.word) === directSlug);
+      if (!exactEnglish) {
         const viMatches = searchAllVocabSources(rawInput, 1);
-        if (viMatches.length > 0) {
+        if (viMatches.length > 0 && (hasVietnameseDiacriticsOrPhrase(rawInput) || viMatches[0].matchedByMeaning)) {
           word = viMatches[0].item.word;
         }
       }
@@ -6444,8 +6649,8 @@ Return STRICT compact JSON only:
       const splitBtnLabel = UIState.dictSplitView ? 'Đóng song ngữ Anh–Anh' : 'Bật song ngữ Anh–Anh';
       const safeWordArg = escapeHtml(d.word).replace(/'/g, "\\'");
       const cacheBadgeHtml = d.cacheSource === 'cache'
-        ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 font-mono text-[10px] font-semibold text-emerald-300">⚡ Tức thì từ Cache</span>'
-        : '<span class="px-2.5 py-0.5 rounded-full badge-sand font-mono text-[10px] font-semibold">✨ Phân tích mới</span>';
+        ? '<span class="px-2.5 py-0.5 rounded-full badge-cache-hit font-mono text-[10px] font-semibold">⚡ Tức thì từ Cache</span>'
+        : '<span class="px-2.5 py-0.5 rounded-full badge-cache-ai font-mono text-[10px] font-semibold">✨ Phân tích mới</span>';
 
       panel.innerHTML = `
         <div class="space-y-5">
@@ -6476,13 +6681,13 @@ Return STRICT compact JSON only:
             </div>
 
             <!-- Save to Vocab Vault Bar -->
-            <div class="flex flex-wrap items-center gap-2 bg-slate-950/70 border border-white/10 p-2 rounded-xl self-start">
-              <select id="dict-save-topic" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+            <div class="flex flex-wrap items-center gap-2 bg-slate-950/70 border border-white/10 p-2 rounded-full self-start">
+              <select id="dict-save-topic" class="bg-slate-900 border border-white/10 rounded-full px-3 py-1.5 text-xs text-slate-200">
                 ${allTopicsList.map((t) => `<option value="${escapeHtml(t)}" ${t === suggestedTopic ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
               </select>
-              <button type="button" onclick="saveCurrentDictionaryWordToVault()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg btn-brand text-xs font-semibold cursor-pointer">
+              <button type="button" onclick="saveCurrentDictionaryWordToVault()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-brand text-xs font-semibold cursor-pointer">
                 <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
-                <span>+ Lưu vào Kho từ</span>
+                <span>Lưu vào chủ đề</span>
               </button>
             </div>
           </div>
@@ -6679,21 +6884,21 @@ Return STRICT compact JSON only:
       return `
         <div id="vault-pagination-bar" class="card-surface rounded-2xl p-3.5 sm:p-4 mt-5 flex flex-col lg:flex-row items-center justify-between gap-3">
           <div class="flex flex-wrap items-center justify-center gap-2">
-            <button id="btn-vault-prev-page" type="button" data-vault-action="prev-page" data-target-page="${meta.startPage - 1}" ${meta.hasPrev ? '' : 'disabled'} class="px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${meta.hasPrev ? 'bg-slate-950/80 border-white/10 hover:border-[#38BDF8]/60 text-slate-100 cursor-pointer' : 'bg-slate-950/40 border-white/5 text-slate-600 cursor-not-allowed'}">
+            <button id="btn-vault-prev-page" type="button" data-vault-action="prev-page" data-target-page="${meta.startPage - 1}" ${meta.hasPrev ? '' : 'disabled'} class="px-4 py-2 rounded-full text-xs font-semibold transition-all ${meta.hasPrev ? 'pill-secondary cursor-pointer' : 'bg-slate-950/40 border border-white/5 text-slate-500 opacity-50 cursor-not-allowed'}">
               « Trang trước
             </button>
 
-            <span id="vault-pagination-status" class="px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/10 font-mono text-xs text-slate-200 text-center">
-              ${pageLabel} <span class="text-slate-500">•</span> Đang hiện <strong class="text-[#38BDF8]">${meta.startNum}–${meta.endNum}</strong> / ${meta.totalItems} từ
+            <span id="vault-pagination-status" class="px-4 py-2 rounded-full bg-slate-950/70 border border-white/10 font-mono text-xs text-slate-200 text-center">
+              ${pageLabel} <span class="text-slate-500">•</span> Đang hiện <strong class="text-[var(--clay-ink-aa)]">${meta.startNum}–${meta.endNum}</strong> / ${meta.totalItems} từ
             </span>
 
-            <button id="btn-vault-next-page" type="button" data-vault-action="next-page" data-target-page="${meta.endPage + 1}" ${meta.hasNext ? '' : 'disabled'} class="px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${meta.hasNext ? 'bg-slate-950/80 border-white/10 hover:border-[#38BDF8]/60 text-slate-100 cursor-pointer' : 'bg-slate-950/40 border-white/5 text-slate-600 cursor-not-allowed'}">
+            <button id="btn-vault-next-page" type="button" data-vault-action="next-page" data-target-page="${meta.endPage + 1}" ${meta.hasNext ? '' : 'disabled'} class="px-4 py-2 rounded-full text-xs font-semibold transition-all ${meta.hasNext ? 'pill-secondary cursor-pointer' : 'bg-slate-950/40 border border-white/5 text-slate-500 opacity-50 cursor-not-allowed'}">
               Trang tiếp »
             </button>
           </div>
 
           ${meta.remainingCount > 0 ? `
-            <button id="btn-vault-load-more" type="button" data-vault-action="load-more" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#6366F1]/25 to-[#38BDF8]/25 border border-[#38BDF8]/40 hover:border-[#38BDF8] text-xs font-semibold text-[#38BDF8] hover:text-white transition-all cursor-pointer">
+            <button id="btn-vault-load-more" type="button" data-vault-action="load-more" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-brand text-xs font-semibold transition-all cursor-pointer">
               <i data-lucide="chevrons-down" class="w-3.5 h-3.5"></i>
               <span>Xem thêm ${nextStepCount} từ</span>
             </button>
@@ -6859,8 +7064,8 @@ Return STRICT compact JSON only:
       document.querySelectorAll('.vsource-btn').forEach((b) => {
         const active = b.dataset.vsource === UIState.vaultFilterSource;
         b.className = active
-          ? 'vsource-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 bg-slate-800/95 border border-white/15 text-white shadow-sm'
-          : 'vsource-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 border border-transparent text-slate-400 hover:text-slate-200';
+          ? 'vsource-btn seg-btn is-active px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5'
+          : 'vsource-btn seg-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5';
       });
 
       const subAllBtn = document.getElementById('vault-subtab-all');
@@ -6869,8 +7074,8 @@ Return STRICT compact JSON only:
       const subCommCountEl = document.getElementById('subtab-community-count');
       if (subCommCountEl) subCommCountEl.textContent = String((UIState.communityVocab || []).length);
 
-      const activeSubCls = 'px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2 btn-brand shadow-sm';
-      const idleSubCls = 'px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2 border border-transparent text-slate-400 hover:text-white hover:bg-white/[0.04]';
+      const activeSubCls = 'seg-btn is-active px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2';
+      const idleSubCls = 'seg-btn px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center justify-center gap-2';
       if (subAllBtn) subAllBtn.className = UIState.vaultSubTab === 'all' ? activeSubCls : idleSubCls;
       if (subTopicsBtn) subTopicsBtn.className = UIState.vaultSubTab === 'topics' ? activeSubCls : idleSubCls;
       if (subCommBtn) subCommBtn.className = UIState.vaultSubTab === 'community' ? activeSubCls : idleSubCls;
@@ -6889,8 +7094,8 @@ Return STRICT compact JSON only:
 
       const sortPopBtn = document.getElementById('community-sort-popular');
       const sortRecBtn = document.getElementById('community-sort-recent');
-      const sortActCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer btn-brand';
-      const sortIdlCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-white';
+      const sortActCls = 'seg-btn is-active px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer';
+      const sortIdlCls = 'seg-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer';
       if (sortPopBtn) sortPopBtn.className = UIState.communitySort === 'popular' ? sortActCls : sortIdlCls;
       if (sortRecBtn) sortRecBtn.className = UIState.communitySort === 'recent' ? sortActCls : sortIdlCls;
 
@@ -6900,8 +7105,8 @@ Return STRICT compact JSON only:
       const listBtn = document.getElementById('vault-view-list-btn');
       const fcBtn = document.getElementById('vault-view-flashcard-btn');
       const dictBtn = document.getElementById('vault-view-dictation-btn');
-      const actCls = 'px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 bg-slate-800/95 border border-white/15 text-white shadow-sm';
-      const idlCls = 'px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 border border-transparent text-slate-400 hover:text-white';
+      const actCls = 'seg-btn is-active px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5';
+      const idlCls = 'seg-btn px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5';
       if (listBtn) listBtn.className = UIState.vaultView === 'list' ? actCls : idlCls;
       if (fcBtn) fcBtn.className = UIState.vaultView === 'flashcard' ? actCls : idlCls;
       if (dictBtn) dictBtn.className = UIState.vaultView === 'dictation' ? actCls : idlCls;
@@ -6909,8 +7114,8 @@ Return STRICT compact JSON only:
       document.querySelectorAll('.vmode-btn').forEach((b) => {
         const active = b.dataset.vmode === UIState.vaultFilterMode;
         b.className = active
-          ? 'vmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer bg-[#38BDF8]/15 text-[#38BDF8]'
-          : 'vmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer text-slate-400 hover:text-white';
+          ? 'vmode-btn seg-btn is-active px-3 py-1 rounded-full text-xs font-semibold cursor-pointer'
+          : 'vmode-btn seg-btn px-3 py-1 rounded-full text-xs font-medium cursor-pointer';
       });
 
       const levelCounts = { ALL: activePool.length, B1: 0, B2: 0, C1: 0, C2: 0 };
@@ -6925,8 +7130,8 @@ Return STRICT compact JSON only:
       document.querySelectorAll('.vlevel-btn').forEach((b) => {
         const active = b.dataset.vlevel === UIState.vaultFilterLevel;
         b.className = active
-          ? 'vlevel-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 bg-slate-800/95 border border-white/15 text-white shadow-sm'
-          : 'vlevel-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 border border-transparent text-slate-400 hover:text-white';
+          ? 'vlevel-btn seg-btn is-active px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5'
+          : 'vlevel-btn seg-btn px-2.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5';
       });
     }
 
@@ -7112,6 +7317,9 @@ Return STRICT compact JSON only:
       const cleanNote = String(note || '').trim().slice(0, 400);
 
       const getRes = await fetch(endpoint, { method: 'GET' });
+      if (!getRes.ok && getRes.status !== 404) {
+        throw new Error(`GET HTTP ${getRes.status}`);
+      }
       const existing = getRes.ok ? await getRes.json() : null;
 
       if (existing && typeof existing === 'object' && existing.word) {
@@ -7912,8 +8120,8 @@ Return STRICT compact JSON only:
                 <span>${UIState.flashcardShuffled ? 'Đang trộn thẻ' : 'Trộn thẻ'}</span>
               </button>
             </div>
-            <div class="h-1 w-full rounded-full bg-slate-900/80 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#38BDF8] transition-all duration-300" style="width: ${progressPct}%"></div>
+            <div class="h-1.5 w-full rounded-full clay-progress-track">
+              <div class="h-full rounded-full clay-progress-fill transition-all duration-300" style="width: ${progressPct}%"></div>
             </div>
           </div>
 
@@ -8014,7 +8222,7 @@ Return STRICT compact JSON only:
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                 <span>Trước</span>
               </button>
-              <button type="button" id="btn-flashcard-flip" onclick="flipFlashcard()" aria-pressed="${UIState.flashcardFlipped ? 'true' : 'false'}" class="inline-flex items-center gap-1.5 px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-xs font-bold text-white btn-primary-glow cursor-pointer">
+              <button type="button" id="btn-flashcard-flip" onclick="flipFlashcard()" aria-pressed="${UIState.flashcardFlipped ? 'true' : 'false'}" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full text-xs font-bold btn-brand cursor-pointer">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 <span id="btn-flashcard-flip-label">${UIState.flashcardFlipped ? 'Xem mặt trước' : 'Lật thẻ'}</span>
               </button>
@@ -8751,11 +8959,11 @@ Return STRICT compact JSON only:
           <!-- Sub-mode Switcher (Word Cloze vs Full Sentence Dictation) + Progress + Streak -->
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="inline-flex p-1 rounded-xl bg-slate-950/75 border border-white/10">
-                <button type="button" onclick="setDictationSubMode('word')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${!isSentenceMode ? 'bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-white shadow-sm' : 'text-slate-400 hover:text-white'}">
+              <div class="seg-track inline-flex rounded-full">
+                <button type="button" onclick="setDictationSubMode('word')" class="seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${!isSentenceMode ? 'is-active' : ''}">
                   <span>🎯 Nghe &amp; Điền từ</span>
                 </button>
-                <button type="button" onclick="setDictationSubMode('sentence')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${isSentenceMode ? 'bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-white shadow-sm' : 'text-slate-400 hover:text-white'}">
+                <button type="button" onclick="setDictationSubMode('sentence')" class="seg-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${isSentenceMode ? 'is-active' : ''}">
                   <span>📝 Nghe &amp; Viết cả câu</span>
                 </button>
               </div>
@@ -8771,8 +8979,8 @@ Return STRICT compact JSON only:
                 </button>
               </div>
             </div>
-            <div class="h-1 w-full rounded-full bg-slate-900/80 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#38BDF8] transition-all duration-300" style="width: ${progressPct}%"></div>
+            <div class="h-1.5 w-full rounded-full clay-progress-track">
+              <div class="h-full rounded-full clay-progress-fill transition-all duration-300" style="width: ${progressPct}%"></div>
             </div>
           </div>
 
@@ -8802,7 +9010,7 @@ Return STRICT compact JSON only:
                     <span>Nghe từ</span>
                   </button>
                 ` : ''}
-                <button id="btn-dictation-speak" type="button" onclick="speakCurrentDictationAudio(); document.getElementById('dictation-answer-input')?.focus();" class="speaker-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-white text-xs font-semibold btn-primary-glow cursor-pointer" title="Nghe lại (Tab)">
+                <button id="btn-dictation-speak" type="button" onclick="speakCurrentDictationAudio(); document.getElementById('dictation-answer-input')?.focus();" class="speaker-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold btn-brand cursor-pointer" title="Nghe lại (Tab)">
                   <i data-lucide="volume-2" class="w-3.5 h-3.5 speaker-icon-idle"></i>
                   <span class="speaker-wave text-white"><span></span><span></span><span></span></span>
                   <span>${isSentenceMode ? 'Nghe cả câu (Tab)' : 'Nghe lại (Tab)'}</span>
@@ -8905,7 +9113,7 @@ Return STRICT compact JSON only:
                   </button>
                 </div>
 
-                <button id="btn-dictation-check" type="button" onclick="checkDictationAnswer()" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-white text-xs sm:text-sm font-bold btn-primary-glow cursor-pointer">
+                <button id="btn-dictation-check" type="button" onclick="checkDictationAnswer()" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold btn-brand cursor-pointer">
                   <span id="btn-dictation-check-label">${isDone ? (isSentenceMode ? 'Câu tiếp theo (Enter) →' : 'Từ tiếp theo (Enter) →') : 'Kiểm tra (Enter)'}</span>
                 </button>
               </div>
@@ -9342,8 +9550,8 @@ Return STRICT JSON only:
             </div>
           </div>
 
-          <div class="w-full h-1.5 rounded-full bg-[#0B0F19] overflow-hidden">
-            <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-[#6366F1] to-[#38BDF8] transition-all duration-1000" style="width:${(UIState.quizTimeLeft / 60) * 100}%"></div>
+          <div class="w-full h-1.5 rounded-full clay-progress-track">
+            <div id="quiz-timer-bar" class="h-full clay-progress-fill transition-all duration-1000" style="width:${(UIState.quizTimeLeft / 60) * 100}%"></div>
           </div>
 
           <div class="rounded-2xl glass-subcard p-6 text-center space-y-2">
@@ -9427,10 +9635,10 @@ Return STRICT JSON only:
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button type="button" onclick="startSprintQuiz()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#38BDF8] text-white text-xs font-semibold cursor-pointer">
+            <button type="button" onclick="startSprintQuiz()" class="px-5 py-2.5 rounded-full btn-brand text-xs font-semibold cursor-pointer">
               Chơi lại 60s
             </button>
-            <button type="button" onclick="closeSprintQuiz()" class="px-4 py-2.5 rounded-xl bg-[#0B0F19] border border-[#1E293B] text-xs text-slate-300 cursor-pointer">
+            <button type="button" onclick="closeSprintQuiz()" class="px-4 py-2.5 rounded-full pill-secondary text-xs cursor-pointer">
               Đóng
             </button>
           </div>
@@ -9446,33 +9654,35 @@ Return STRICT JSON only:
     }
 
     function applyTheme(theme, persist = true) {
-      const isLight = theme === 'light';
-      document.body.classList.toggle('light-mode', isLight);
-      document.documentElement.classList.toggle('light-mode', isLight);
-      document.documentElement.classList.toggle('dark', !isLight);
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      document.documentElement.classList.toggle('dark-mode', isDark);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.body.classList.toggle('light-mode', !isDark);
+      document.documentElement.classList.toggle('light-mode', !isDark);
       if (persist) {
         try {
-          localStorage.setItem(STORAGE_THEME_KEY, isLight ? 'light' : 'dark');
+          localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
         } catch (_) {}
       }
       const btn = document.getElementById('btn-theme-toggle');
       if (btn) {
-        btn.textContent = isLight ? '🌙' : '☀️';
-        btn.title = isLight ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng';
+        btn.textContent = isDark ? '☀️' : '🌙';
+        btn.title = isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối';
       }
     }
 
     function toggleTheme() {
-      const isLight = document.body.classList.contains('light-mode');
-      applyTheme(isLight ? 'dark' : 'light', true);
+      const isDark = document.body.classList.contains('dark-mode');
+      applyTheme(isDark ? 'light' : 'dark', true);
     }
 
     function initTheme() {
-      let saved = 'dark';
+      let saved = 'light';
       try {
-        saved = localStorage.getItem(STORAGE_THEME_KEY) || 'dark';
+        saved = localStorage.getItem(STORAGE_THEME_KEY) || 'light';
       } catch (_) {}
-      applyTheme(saved === 'light' ? 'light' : 'dark', false);
+      applyTheme(saved === 'dark' ? 'dark' : 'light', false);
     }
 
     /* ==========================================================
@@ -9589,8 +9799,9 @@ Return STRICT JSON only:
           e.preventDefault();
           const val = headerInput.value.trim();
           if (val) {
-            const topMatch = UIState.quickSearchResults && UIState.quickSearchResults[0]?.item?.word;
-            const targetWord = (hasVietnameseDiacriticsOrPhrase(val) || !toSlug(val)) && topMatch ? topMatch : val;
+            const topEntry = UIState.quickSearchResults && UIState.quickSearchResults[0];
+            const topMatch = topEntry?.item?.word;
+            const targetWord = (hasVietnameseDiacriticsOrPhrase(val) || topEntry?.matchedByMeaning || !toSlug(val)) && topMatch ? topMatch : val;
             hideQuickSearchDropdowns();
             quickOpenInDictionary(targetWord);
             headerInput.blur();
@@ -10077,6 +10288,9 @@ Return STRICT JSON only:
       }
       UIState.vstepListeningAudioUrl = URL.createObjectURL(file);
       if (metaEl) metaEl.textContent = `✓ Đã gắn âm thanh nội bộ: ${file.name}`;
+      if (AppState.activeTab === 'vstep' && UIState.vstepActiveSkill === 'listening') {
+        renderVstepExamModule();
+      }
       showToast(`Đã nạp tệp nghe "${file.name}" phát trực tiếp trên máy.`, 'success', 2600);
     }
 
@@ -10228,7 +10442,8 @@ Return STRICT JSON only with this exact schema:
         closeVstepParserModal();
         renderVstepExamModule();
         showToast('Đã tạo bộ đề thi 4 kỹ năng thành công!', 'success');
-      } catch (_) {
+      } catch (err) {
+        console.error('[VSTEP Parser Error]', err);
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -10528,6 +10743,9 @@ Return STRICT JSON only with this exact schema:
             const res = String(reader.result || '');
             const b64 = res.includes(',') ? res.split(',')[1] : res;
             saveAndAdvance(blobUrl, b64, mime);
+          };
+          reader.onerror = () => {
+            saveAndAdvance(blobUrl, '', mime);
           };
           reader.readAsDataURL(blob);
         };
@@ -10836,7 +11054,8 @@ Return STRICT JSON only:
         renderVstepExamModule();
         renderVstepPrintableReport();
         showToast('Đã hoàn tất chấm điểm bài thi thử!', 'success');
-      } catch (_) {
+      } catch (err) {
+        console.error('[VSTEP Grading Error]', err);
       } finally {
         UIState.vstepGradingBusy = false;
         renderVstepExamModule();
@@ -10998,33 +11217,33 @@ Return STRICT JSON only:
       const sCritNames = (r.speaking?.part1?.criteria || []).map((c) => c.name);
 
       root.innerHTML = `
-        <div style="max-width: 780px; margin: 0 auto; color: #162033; background: #FFFFFF;">
+        <div style="max-width: 780px; margin: 0 auto; color: #2D2522; background: #FFFFFF;">
           <!-- Header -->
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #4E689B; padding-bottom: 10px; margin-bottom: 10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #A86E63; padding-bottom: 10px; margin-bottom: 10px;">
             <div style="display:flex; align-items:center; gap: 10px;">
-              <img src="./Meridian.png" alt="Meridian AI" style="width:38px; height:38px; border-radius:8px; object-fit:cover;" />
+              <img src="./logo_v2.png" alt="Meridian AI" style="width:38px; height:38px; border-radius:10px; object-fit:cover; border:1px solid rgba(168, 110, 99, 0.35);" />
               <div>
-                <div style="font-size:16px; font-weight:800; color:#4E689B;">Meridian AI</div>
-                <div style="font-size:10px; color:#4B5A75;">Hệ thống luyện thi VSTEP &amp; IELTS Học thuật</div>
+                <div style="font-size:16px; font-weight:800; color:#8E564C;">Meridian AI</div>
+                <div style="font-size:10px; color:#5E534A;">Hệ thống luyện thi VSTEP &amp; IELTS Học thuật</div>
               </div>
             </div>
-            <div style="text-align:right; font-size:10px; color:#4B5A75;">
+            <div style="text-align:right; font-size:10px; color:#5E534A;">
               <div><strong>Mã lượt thi:</strong> ${escapeHtml(r.attemptId)}</div>
               <div><strong>Ngày giờ:</strong> ${escapeHtml(r.timestamp)}</div>
             </div>
           </div>
 
-          <h1 style="font-size:18px; font-weight:800; text-align:center; color:#162033; margin: 6px 0 8px;">Phiếu điểm ước lượng VSTEP</h1>
+          <h1 style="font-size:18px; font-weight:800; text-align:center; color:#2D2522; margin: 6px 0 8px;">Phiếu điểm ước lượng VSTEP</h1>
 
-          <div class="a4-sand-box" style="background:#F7F2EC; border:1px solid #DECDBE; border-radius:8px; padding:7px 10px; font-size:10px; color:#4A3C31; margin-bottom:10px;">
+          <div class="a4-sand-box" style="background:#F8F5F3; border:1px solid #CBB0A6; border-radius:8px; padding:7px 10px; font-size:10px; color:#2D2522; margin-bottom:10px;">
             <strong>Lưu ý:</strong> Không phải kết quả thi chính thức. Điểm trên phiếu là điểm ước lượng từ hệ thống luyện thi Meridian AI dựa trên bộ tiêu chí đánh giá chuẩn, dùng để tham khảo và định hướng ôn tập.
           </div>
 
           <!-- Student Meta Row -->
-          <div class="a4-card-border" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; border:1px solid #C6D4EC; border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:11px;">
-            <div><span style="color:#4B5A75;">Học viên:</span> <strong>${escapeHtml(studentName)}</strong></div>
-            <div><span style="color:#4B5A75;">Bậc mục tiêu của đề:</span> <strong>${escapeHtml(targetBand)}</strong></div>
-            <div><span style="color:#4B5A75;">Thời gian làm:</span> <strong>${escapeHtml(r.durationText)}</strong></div>
+          <div class="a4-card-border" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; border:1px solid #CBB0A6; border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:11px;">
+            <div><span style="color:#5E534A;">Học viên:</span> <strong>${escapeHtml(studentName)}</strong></div>
+            <div><span style="color:#5E534A;">Bậc mục tiêu của đề:</span> <strong>${escapeHtml(targetBand)}</strong></div>
+            <div><span style="color:#5E534A;">Thời gian làm:</span> <strong>${escapeHtml(r.durationText)}</strong></div>
           </div>
 
           <!-- 5-cell Score Grid -->
@@ -11036,21 +11255,21 @@ Return STRICT JSON only:
               ['Nói', r.speaking ? r.speaking.overall : '—'],
               ['Điểm chung', r.overallScore]
             ].map(([lbl, val], idx) => `
-              <div style="border:1px solid ${idx === 4 ? '#4E689B' : '#C6D4EC'}; background:${idx === 4 ? '#F7F2EC' : '#FFFFFF'}; border-radius:8px; padding:8px; text-align:center;">
-                <div style="font-size:10px; color:#4B5A75; font-weight:600;">${lbl}</div>
-                <div style="font-size:17px; font-weight:800; color:${idx === 4 ? '#4E689B' : '#162033'}; margin-top:2px;">${typeof val === 'number' ? val.toFixed(1) : val}</div>
+              <div style="border:1px solid ${idx === 4 ? '#A86E63' : '#CBB0A6'}; background:${idx === 4 ? '#F8F5F3' : '#FFFFFF'}; border-radius:8px; padding:8px; text-align:center;">
+                <div style="font-size:10px; color:#5E534A; font-weight:600;">${lbl}</div>
+                <div style="font-size:17px; font-weight:800; color:${idx === 4 ? '#8E564C' : '#2D2522'}; margin-top:2px;">${typeof val === 'number' ? val.toFixed(1) : val}</div>
               </div>
             `).join('')}
           </div>
 
-          <div style="text-align:center; padding:6px 10px; background:#EBF0F8; border:1px solid #92A8D1; border-radius:8px; margin-bottom:10px; font-size:12px;">
-            Bậc ước lượng: <strong style="color:#4E689B; font-size:14px;">${escapeHtml(r.bandLabel)}</strong>
+          <div style="text-align:center; padding:6px 10px; background:#F8F5F3; border:1px solid #A86E63; border-radius:8px; margin-bottom:10px; font-size:12px; color:#2D2522;">
+            Bậc ước lượng: <strong style="color:#8E564C; font-size:14px;">${escapeHtml(r.bandLabel)}</strong>
           </div>
 
           <!-- Writing Criteria Table -->
           ${wCritNames.length ? `
             <div style="margin-bottom:10px;">
-              <div style="font-size:12px; font-weight:700; color:#4E689B; margin-bottom:4px;">Viết: điểm từng tiêu chí</div>
+              <div style="font-size:12px; font-weight:700; color:#8E564C; margin-bottom:4px;">Viết: điểm từng tiêu chí</div>
               <table class="a4-table">
                 <thead>
                   <tr>
@@ -11075,7 +11294,7 @@ Return STRICT JSON only:
           <!-- Speaking Criteria Table -->
           ${sCritNames.length ? `
             <div style="margin-bottom:10px;">
-              <div style="font-size:12px; font-weight:700; color:#4E689B; margin-bottom:4px;">Nói: điểm từng tiêu chí</div>
+              <div style="font-size:12px; font-weight:700; color:#8E564C; margin-bottom:4px;">Nói: điểm từng tiêu chí</div>
               <table class="a4-table">
                 <thead>
                   <tr>
@@ -11100,7 +11319,7 @@ Return STRICT JSON only:
           ` : ''}
 
           <!-- Footer Formula -->
-          <div style="border-top:1px solid #D5DEEE; padding-top:6px; font-size:9.5px; color:#4B5A75; display:flex; justify-content:space-between; gap:10px;">
+          <div style="border-top:1px solid #CBB0A6; padding-top:6px; font-size:9.5px; color:#5E534A; display:flex; justify-content:space-between; gap:10px;">
             <span>Công thức VSTEP: Viết = (Task 1 + Task 2 × 2) / 3 · Nói = (P1 + P2 + P3) / 3 · Tổng = trung bình các kỹ năng làm tròn 0.5.</span>
             <span>Quy đổi: 4.0–5.5 B1 · 6.0–8.0 B2 · 8.5–10 C1</span>
           </div>
@@ -11146,7 +11365,7 @@ Return STRICT JSON only:
 
         <!-- Skill Sub-navigation + Submit Exam -->
         <div class="card-surface rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="inline-flex flex-wrap gap-1.5">
+          <div class="seg-track inline-flex flex-wrap gap-1 rounded-full">
             ${[
               ['listening', '🎧 Nghe'],
               ['reading', '📖 Đọc'],
@@ -11154,12 +11373,12 @@ Return STRICT JSON only:
               ['speaking', '🎙️ Nói'],
               ['results', '📊 Kết quả']
             ].map(([key, label]) => `
-              <button type="button" onclick="setVstepActiveSkill('${key}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${UIState.vstepActiveSkill === key ? 'btn-brand' : 'pill-secondary'}">
+              <button type="button" onclick="setVstepActiveSkill('${key}')" class="seg-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${UIState.vstepActiveSkill === key ? 'is-active' : ''}">
                 ${label}
               </button>
             `).join('')}
           </div>
-          <button type="button" onclick="gradeVstepExam()" ${UIState.vstepGradingBusy ? 'disabled' : ''} class="px-4 py-2 rounded-xl btn-brand text-xs font-bold cursor-pointer ${UIState.vstepGradingBusy ? 'opacity-70 cursor-not-allowed' : ''}">
+          <button type="button" onclick="gradeVstepExam()" ${UIState.vstepGradingBusy ? 'disabled' : ''} class="px-5 py-2 rounded-full btn-brand text-xs font-bold cursor-pointer ${UIState.vstepGradingBusy ? 'opacity-70 cursor-not-allowed' : ''}">
             ${UIState.vstepGradingBusy ? '⏳ Đang chấm bài toàn diện...' : '✓ Nộp bài & Chấm điểm'}
           </button>
         </div>
@@ -11267,32 +11486,32 @@ Return STRICT JSON only:
 
         skillBody = `
           <div class="space-y-4">
-            <!-- Top Task Tabs -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" onclick="setVstepWritingTask('task1')" class="text-left rounded-2xl p-3.5 transition-all cursor-pointer ${activeTaskKey === 'task1' ? 'btn-brand' : 'card-surface'}">
+            <!-- Top Task Segmented Pill Switcher -->
+            <div class="seg-track grid grid-cols-1 sm:grid-cols-2 gap-1.5 rounded-full">
+              <button type="button" onclick="setVstepWritingTask('task1')" class="seg-btn text-left rounded-full px-4 py-2.5 transition-all cursor-pointer ${activeTaskKey === 'task1' ? 'is-active' : ''}">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs sm:text-sm font-bold">Task 1 · Thư · email</span>
                   <span id="vstep-writing-tab-count-task1" class="font-mono text-xs font-bold">${t1Count} / 120 từ</span>
                 </div>
-                <span class="text-[11px] opacity-80 block mt-0.5">1/3 điểm bài Viết</span>
+                <span class="text-[11px] opacity-85 block mt-0.5">1/3 điểm bài Viết</span>
               </button>
-              <button type="button" onclick="setVstepWritingTask('task2')" class="text-left rounded-2xl p-3.5 transition-all cursor-pointer ${activeTaskKey === 'task2' ? 'btn-brand' : 'card-surface'}">
+              <button type="button" onclick="setVstepWritingTask('task2')" class="seg-btn text-left rounded-full px-4 py-2.5 transition-all cursor-pointer ${activeTaskKey === 'task2' ? 'is-active' : ''}">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs sm:text-sm font-bold">Task 2 · Bài luận</span>
                   <span id="vstep-writing-tab-count-task2" class="font-mono text-xs font-bold">${t2Count} / 250 từ</span>
                 </div>
-                <span class="text-[11px] opacity-80 block mt-0.5">2/3 điểm bài Viết</span>
+                <span class="text-[11px] opacity-85 block mt-0.5">2/3 điểm bài Viết</span>
               </button>
             </div>
 
             <!-- 2-Column Split -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
               <div class="lg:col-span-5 card-surface rounded-2xl p-5 space-y-4">
-                <span class="text-[11px] font-mono uppercase tracking-wider text-[#92A8D1]">${escapeHtml(curTaskObj.title)}</span>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--clay-ink-aa)]">${escapeHtml(curTaskObj.title)}</span>
                 <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${escapeHtml(curTaskObj.prompt)}</p>
                 ${curTaskObj.quote ? `
-                  <div class="rounded-2xl p-4 border border-[#DECDBE]/40" style="background: linear-gradient(135deg, rgba(146,168,209,0.18), rgba(222,205,190,0.16));">
-                    <p class="text-xs sm:text-sm italic text-white leading-relaxed">${escapeHtml(curTaskObj.quote)}</p>
+                  <div class="rounded-2xl p-4 border border-[var(--blush)] bg-[var(--mist)]">
+                    <p class="text-xs sm:text-sm italic text-[var(--text-primary)] leading-relaxed">${escapeHtml(curTaskObj.quote)}</p>
                   </div>
                 ` : ''}
                 ${curTaskObj.instructions ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(curTaskObj.instructions)}</p>` : ''}
@@ -11331,8 +11550,8 @@ Return STRICT JSON only:
                     ${UIState.vstepMicTestActive ? 'Dừng thử micro' : 'Thử micro'}
                   </button>
                 </div>
-                <div class="h-3 w-full rounded-full bg-slate-950/75 border border-white/10 overflow-hidden">
-                  <div id="vstep-mic-level-bar" class="h-full rounded-full transition-all duration-75" style="width:0%; background: linear-gradient(90deg, #92A8D1 0%, #DECDBE 100%);"></div>
+                <div class="h-3 w-full rounded-full clay-progress-track">
+                  <div id="vstep-mic-level-bar" class="h-full rounded-full clay-progress-fill transition-all duration-75" style="width:0%;"></div>
                 </div>
               </div>
               <button type="button" onclick="startVstepSpeakingExam()" class="w-full py-3 rounded-xl btn-brand text-sm font-bold cursor-pointer">
@@ -11426,8 +11645,8 @@ Return STRICT JSON only:
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-xs font-bold text-rose-200">● Đang ghi</span>
                     <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
                       <svg class="w-24 h-24 -rotate-90" viewBox="0 0 88 88">
-                        <circle cx="44" cy="44" r="38" fill="none" stroke="rgba(146,168,209,0.22)" stroke-width="6"></circle>
-                        <circle id="vstep-rec-progress-ring" cx="44" cy="44" r="38" fill="none" stroke="#DECDBE" stroke-width="6" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"></circle>
+                        <circle cx="44" cy="44" r="38" fill="none" stroke="var(--mist)" stroke-width="6"></circle>
+                        <circle id="vstep-rec-progress-ring" cx="44" cy="44" r="38" fill="none" stroke="var(--clay)" stroke-width="6" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"></circle>
                       </svg>
                       <span id="vstep-rec-countdown" class="absolute font-mono text-base font-bold text-white">${getVstepSpeakingAudioDurationLabel(UIState.vstepRecSec)}</span>
                     </div>
@@ -11553,8 +11772,8 @@ Return STRICT JSON only:
                           <span class="text-slate-200 font-medium">${escapeHtml(st.name)}</span>
                           <span class="font-mono font-bold text-[#DECDBE]">${st.pct}% (${st.correct}/${st.total})</span>
                         </div>
-                        <div class="h-2.5 w-full rounded-full bg-slate-950/75 overflow-hidden">
-                          <div class="h-full rounded-full" style="width:${st.pct}%; background: linear-gradient(90deg, #92A8D1 0%, #DECDBE 100%);"></div>
+                        <div class="h-2.5 w-full rounded-full clay-progress-track">
+                          <div class="h-full rounded-full clay-progress-fill" style="width:${st.pct}%;"></div>
                         </div>
                       </div>
                     `).join('') : '<p class="text-xs text-slate-400">Chưa có dữ liệu trắc nghiệm.</p>'}

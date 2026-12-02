@@ -100,8 +100,13 @@ async function getDiscoveredModels(apiKey) {
 
 function parseRequestBody(req) {
   if (!req.body) return {};
+  if (Buffer.isBuffer(req.body)) {
+    const raw = req.body.toString('utf8').trim();
+    return raw ? JSON.parse(raw) : {};
+  }
   if (typeof req.body === 'string') {
-    return JSON.parse(req.body);
+    const raw = req.body.trim();
+    return raw ? JSON.parse(raw) : {};
   }
   if (typeof req.body === 'object') {
     return req.body;
@@ -131,9 +136,10 @@ function buildAttachmentParts(attachments) {
       return { parts: [], error: 'Tệp đính kèm vượt quá giới hạn 4MB.' };
     }
 
+    const cleanMime = String(item.mimeType || 'application/octet-stream').split(';')[0].trim() || 'application/octet-stream';
     parts.push({
       inline_data: {
-        mime_type: String(item.mimeType || 'application/octet-stream').trim() || 'application/octet-stream',
+        mime_type: cleanMime,
         data: cleanBase64
       }
     });
@@ -150,24 +156,24 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method Not Allowed' });
+    return res.status(405).json({ ok: false, error: 'Method Not Allowed', status: 405 });
   }
 
   const contentLength = Number(req.headers['content-length'] || 0);
   if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-    return res.status(413).json({ error: 'Dữ liệu gửi lên vượt quá giới hạn cho phép.' });
+    return res.status(413).json({ ok: false, error: 'Dữ liệu gửi lên vượt quá giới hạn cho phép.', status: 413 });
   }
 
   let body;
   try {
     body = parseRequestBody(req);
   } catch (_) {
-    return res.status(400).json({ error: 'Dữ liệu JSON không hợp lệ.' });
+    return res.status(400).json({ ok: false, error: 'Dữ liệu JSON không hợp lệ.', status: 400 });
   }
 
   const prompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
   if (!prompt) {
-    return res.status(400).json({ error: 'Thiếu nội dung yêu cầu.' });
+    return res.status(400).json({ ok: false, error: 'Thiếu nội dung yêu cầu.', status: 400 });
   }
 
   const expectJson = body.expectJson === true;
@@ -178,12 +184,12 @@ module.exports = async function handler(req, res) {
 
   const { parts: attachmentParts, error: attachError } = buildAttachmentParts(body.attachments);
   if (attachError) {
-    return res.status(413).json({ error: attachError });
+    return res.status(413).json({ ok: false, error: attachError, status: 413 });
   }
 
   const keys = loadApiKeyPool();
   if (!keys.length) {
-    return res.status(500).json({ error: 'Hệ thống đang bận, vui lòng thử lại sau vài giây.' });
+    return res.status(500).json({ ok: false, error: 'Hệ thống đang bận, vui lòng thử lại sau vài giây.', status: 500 });
   }
 
   let keyIdx = Math.floor(Math.random() * keys.length);
@@ -216,6 +222,7 @@ module.exports = async function handler(req, res) {
     };
   }
 
+  let lastStatus = 502;
   for (let attempt = 0; attempt < 5; attempt++) {
     const activeKey = keys[keyIdx % keys.length];
     const activeModel = models[modelIdx % models.length];
@@ -242,14 +249,16 @@ module.exports = async function handler(req, res) {
         if (text.trim()) {
           return res.status(200).json({ text });
         }
+        lastStatus = 502;
         modelIdx += 1;
         continue;
       }
 
       const status = response.status;
+      lastStatus = status;
       if (status === 400 || status === 401 || status === 403 || status === 429) {
         keyIdx += 1;
-        if (keys.length === 1 && status === 429) {
+        if (keys.length === 1) {
           modelIdx += 1;
         }
         continue;
@@ -263,9 +272,14 @@ module.exports = async function handler(req, res) {
       modelIdx += 1;
     } catch (_) {
       clearTimeout(timer);
+      lastStatus = 504;
       modelIdx += 1;
     }
   }
 
-  return res.status(502).json({ error: 'Hệ thống đang bận, vui lòng thử lại sau vài giây.' });
+  return res.status(502).json({
+    ok: false,
+    error: 'Hệ thống đang bận, vui lòng thử lại sau vài giây.',
+    status: lastStatus
+  });
 };
