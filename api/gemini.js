@@ -1,12 +1,23 @@
 'use strict';
 
 const MODEL_CACHE_TTL_MS = 30 * 60 * 1000;
-const MODEL_REQUEST_TIMEOUT_MS = 22000;
-const MODEL_DISCOVERY_TIMEOUT_MS = 6000;
+const MODEL_DISCOVERY_TIMEOUT_MS = 5000;
+const FAST_REQUEST_TIMEOUT_MS = 6500;
+const STANDARD_REQUEST_TIMEOUT_MS = 14000;
+const FAST_DEADLINE_MS = 18000;
+const STANDARD_DEADLINE_MS = 42000;
 const MAX_BODY_BYTES = 6 * 1024 * 1024;
 const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
 const MAX_ATTACHMENTS = 4;
-const FALLBACK_MODELS = [
+
+const FAST_MODELS = [
+  'gemini-2.5-flash-lite',
+  'gemini-2.0-flash-lite',
+  'gemini-2.0-flash',
+  'gemini-2.5-flash'
+];
+
+const STANDARD_MODELS = [
   'gemini-2.5-flash',
   'gemini-2.0-flash',
   'gemini-2.5-flash-lite',
@@ -68,7 +79,7 @@ async function getDiscoveredModels(apiKey) {
     clearTimeout(timer);
 
     if (!resp.ok) {
-      return FALLBACK_MODELS;
+      return STANDARD_MODELS;
     }
 
     const data = await resp.json();
@@ -81,7 +92,7 @@ async function getDiscoveredModels(apiKey) {
       .filter((id) => id && id.toLowerCase().startsWith('gemini-') && !excludedRe.test(id));
 
     if (!filtered.length) {
-      return FALLBACK_MODELS;
+      return STANDARD_MODELS;
     }
 
     const unique = Array.from(new Set(filtered));
@@ -94,7 +105,7 @@ async function getDiscoveredModels(apiKey) {
     return unique;
   } catch (_) {
     clearTimeout(timer);
-    return FALLBACK_MODELS;
+    return STANDARD_MODELS;
   }
 }
 
@@ -148,6 +159,19 @@ function buildAttachmentParts(attachments) {
   return { parts, error: null };
 }
 
+function buildPayloadForModel(basePayload, modelId, isFast, skipThinkingConfig) {
+  const generationConfig = { ...basePayload.generationConfig };
+  if (!skipThinkingConfig && /^gemini-2\.5-/i.test(modelId)) {
+    generationConfig.thinkingConfig = {
+      thinkingBudget: isFast ? 0 : 512
+    };
+  }
+  return {
+    ...basePayload,
+    generationConfig
+  };
+}
+
 module.exports = async function handler(req, res) {
   setCorsHeaders(res);
 
@@ -176,16 +200,22 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Thiếu nội dung yêu cầu.', status: 400 });
   }
 
-  const expectJson = body.expectJson === true;
-  const maxTokensRaw = Number(body.maxTokens);
-  const maxOutputTokens = expectJson
-    ? Math.max(Number.isFinite(maxTokensRaw) && maxTokensRaw > 0 ? maxTokensRaw : 4096, 4096)
-    : (Number.isFinite(maxTokensRaw) && maxTokensRaw > 0 ? maxTokensRaw : 4096);
-
   const { parts: attachmentParts, error: attachError } = buildAttachmentParts(body.attachments);
   if (attachError) {
     return res.status(413).json({ ok: false, error: attachError, status: 413 });
   }
+
+  const expectJson = body.expectJson === true;
+  const maxTokensRaw = Number(body.maxTokens);
+  const isFast =
+    body.fast === true ||
+    (Number.isFinite(maxTokensRaw) && maxTokensRaw > 0 && maxTokensRaw <= 1200 && attachmentParts.length === 0);
+
+  const maxOutputTokens = isFast
+    ? Math.max(Number.isFinite(maxTokensRaw) && maxTokensRaw > 0 ? maxTokensRaw : 512, 512)
+    : expectJson
+      ? Math.max(Number.isFinite(maxTokensRaw) && maxTokensRaw > 0 ? maxTokensRaw : 4096, 4096)
+      : (Number.isFinite(maxTokensRaw) && maxTokensRaw > 0 ? maxTokensRaw : 4096);
 
   const keys = loadApiKeyPool();
   if (!keys.length) {
@@ -193,8 +223,10 @@ module.exports = async function handler(req, res) {
   }
 
   let keyIdx = Math.floor(Math.random() * keys.length);
-  const models = await getDiscoveredModels(keys[keyIdx]);
+  let models = isFast ? [...FAST_MODELS] : [...STANDARD_MODELS];
   let modelIdx = 0;
+  let discoveredFallback = false;
+  let skipThinkingConfig = false;
 
   const generationConfig = {
     maxOutputTokens
@@ -206,7 +238,7 @@ module.exports = async function handler(req, res) {
     generationConfig.responseMimeType = 'application/json';
   }
 
-  const payload = {
+  const basePayload = {
     contents: [
       {
         role: 'user',
@@ -217,19 +249,30 @@ module.exports = async function handler(req, res) {
   };
 
   if (typeof body.systemInstruction === 'string' && body.systemInstruction.trim()) {
-    payload.system_instruction = {
+    basePayload.system_instruction = {
       parts: [{ text: body.systemInstruction.trim() }]
     };
   }
 
+  const maxAttempts = isFast ? 3 : 4;
+  const perAttemptTimeoutMs = isFast ? FAST_REQUEST_TIMEOUT_MS : STANDARD_REQUEST_TIMEOUT_MS;
+  const deadlineAt = Date.now() + (isFast ? FAST_DEADLINE_MS : STANDARD_DEADLINE_MS);
+
   let lastStatus = 502;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const remainingMs = deadlineAt - Date.now();
+    if (remainingMs <= 800) {
+      break;
+    }
+
     const activeKey = keys[keyIdx % keys.length];
     const activeModel = models[modelIdx % models.length];
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent`;
+    const payload = buildPayloadForModel(basePayload, activeModel, isFast, skipThinkingConfig);
 
+    const attemptTimeout = Math.min(perAttemptTimeoutMs, remainingMs);
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), MODEL_REQUEST_TIMEOUT_MS);
+    const timer = setTimeout(() => controller.abort(), attemptTimeout);
 
     try {
       const response = await fetch(endpoint, {
@@ -245,10 +288,14 @@ module.exports = async function handler(req, res) {
 
       if (response.ok) {
         const data = await response.json();
-        const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+        const parts = data?.candidates?.[0]?.content?.parts;
+        const text = Array.isArray(parts)
+          ? parts.filter((p) => !p?.thought).map((p) => p?.text || '').join('')
+          : '';
         if (text.trim()) {
           return res.status(200).json({ text });
         }
+        console.error('[proxy]', activeModel, 200, 'empty candidate text');
         lastStatus = 502;
         modelIdx += 1;
         continue;
@@ -256,6 +303,21 @@ module.exports = async function handler(req, res) {
 
       const status = response.status;
       lastStatus = status;
+      const errSnippet = (await response.text().catch(() => '')).slice(0, 200);
+      console.error('[proxy]', activeModel, status, errSnippet);
+
+      if (status === 400 && /thinking/i.test(errSnippet) && !skipThinkingConfig) {
+        skipThinkingConfig = true;
+        continue;
+      }
+
+      if (status === 404 && !discoveredFallback) {
+        discoveredFallback = true;
+        models = await getDiscoveredModels(activeKey);
+        modelIdx = 0;
+        continue;
+      }
+
       if (status === 400 || status === 401 || status === 403 || status === 429) {
         keyIdx += 1;
         if (keys.length === 1) {
@@ -270,9 +332,10 @@ module.exports = async function handler(req, res) {
       }
 
       modelIdx += 1;
-    } catch (_) {
+    } catch (err) {
       clearTimeout(timer);
-      lastStatus = 504;
+      lastStatus = err?.name === 'AbortError' ? 504 : 502;
+      console.error('[proxy]', activeModel, lastStatus, err?.message || 'fetch error');
       modelIdx += 1;
     }
   }
